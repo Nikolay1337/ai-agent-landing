@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ИИ-агенты на практике: внедрение в бизнес и обучение</title>
+<meta name="description" content="Подключаю ИИ-агентов к бизнесу — Telegram-бот с отчётами для селлеров и кафе — и учу работать с агентами самостоятельно.">
+<meta property="og:title" content="ИИ-агенты, которые работают на вас">
+<meta property="og:description" content="Внедрение ИИ-агента в ваш бизнес или онлайн-обучение работе с агентами.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b1014">
+<!-- Сюда вставьте счётчик Яндекс Метрики -->
+<style>
+  :root{
+    --bg:#0b1014; --bg2:rgba(15,22,28,.72); --card:rgba(20,29,36,.84); --card2:#1b2730;
+    --line:#24333c; --line2:#33454f;
+    --text:#eaf2f4; --muted:#a9bcc3; --dim:#7f959d;
+    --accent:#5ee0a8; --accent2:#9af0c9; --accent-ink:#04140d;
+    --glow:rgba(94,224,168,.38);
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.55;font-size:17px;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
+  a{color:var(--accent2)}
+  ::selection{background:var(--accent);color:var(--accent-ink)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px;position:relative;width:100%}
+
+  .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+  .orb{position:absolute;width:600px;height:600px;border-radius:50%;filter:blur(120px);opacity:.15;background:var(--accent);animation:float 22s var(--ease) infinite alternate}
+  .orb.o1{top:-220px;left:-180px}
+  .orb.o2{bottom:-260px;right:-220px;background:#53c8f0;opacity:.12;animation-duration:28s}
+  @keyframes float{to{transform:translate(120px,80px) scale(1.12)}}
+
+  header{border-bottom:1px solid var(--line);background:rgba(11,16,20,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none;color:var(--text)}
+  .logo-mark{width:30px;height:30px;border-radius:9px;background:var(--accent);display:grid;place-items:center;color:var(--accent-ink)}
+  .logo-mark svg{width:18px;height:18px}
+  .tg{color:var(--text);text-decoration:none;font-size:15px;font-weight:600;padding:10px 18px;border-radius:999px;transition:color .25s,box-shadow .3s}
+  .tg:hover{color:var(--text)}
+  .tg{display:inline-flex;align-items:center;gap:8px}
+  .tg svg{width:18px;height:18px}
+  .l-short,.t-short,.m-ic,.m-desc,.chain .num{display:none}
+
+  main{flex:1}
+  .hero{text-align:center;padding:40px 20px 36px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--accent2);border:1px solid var(--line2);background:rgba(94,224,168,.08);padding:6px 14px;border-radius:999px;margin-bottom:22px}
+  h1{font-size:clamp(34px,5.4vw,60px);line-height:1.06;letter-spacing:-.03em;margin:0 auto 18px;max-width:860px}
+  h1 .hl{color:var(--accent)}
+  .lead{font-size:clamp(18px,2vw,21px);color:var(--muted);max-width:640px;margin:0 auto}
+
+  /* Развилка */
+  .paths{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:24px 20px 56px}
+  .path{position:relative;display:flex;flex-direction:column;gap:18px;padding:28px;border-radius:24px;background:var(--card);border:1px solid var(--line2);text-decoration:none;color:inherit;overflow:hidden;
+    transition:transform .5s var(--ease),border-color .3s,box-shadow .5s var(--ease)}
+  .path::before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(94,224,168,.16),transparent 60%);opacity:0;transition:opacity .35s;pointer-events:none}
+  .path:hover{transform:translateY(-8px);border-color:var(--accent);box-shadow:0 30px 60px -30px var(--glow)}
+  .path:hover::before{opacity:1}
+  .path:focus-visible{outline:2px solid var(--accent2);outline-offset:4px}
+  .path-top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative}
+  .badge{font-size:13.5px;padding:5px 12px;border-radius:99px;border:1px solid var(--line2);color:var(--muted)}
+  .path h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;line-height:1.12;margin:0;position:relative}
+  .path p{color:var(--muted);margin:0;position:relative}
+  .path ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;position:relative}
+  .path li{display:flex;gap:10px;color:var(--muted);font-size:15.5px}
+  .path li svg{flex:none;width:18px;height:18px;color:var(--accent);margin-top:3px}
+  .go{margin-top:auto;display:inline-flex;align-items:center;gap:10px;align-self:flex-start;min-height:50px;padding:0 24px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:650;position:relative;transition:box-shadow .35s var(--ease)}
+  .path:hover .go{box-shadow:0 12px 30px -10px var(--glow),0 0 0 4px rgba(94,224,168,.14)}
+  .go .arr{transition:transform .35s var(--ease)}
+  .path:hover .go .arr{transform:translateX(5px)}
+  .path.school .go{background:transparent;color:var(--text);border:1px solid var(--line2)}
+  .path.school:hover .go{border-color:var(--accent);color:var(--accent2)}
+
+  /* Мини-визуалы */
+  .viz{position:relative;height:150px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;padding:14px}
+  .bubble-q{position:absolute;right:14px;top:14px;background:rgba(94,224,168,.16);border:1px solid rgba(94,224,168,.35);border-radius:14px 4px 14px 14px;padding:7px 11px;font-size:13.5px}
+  .bubble-a{position:absolute;left:14px;top:58px;right:40px;background:var(--card);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:9px 12px;font-size:13.5px;color:var(--muted);line-height:1.45;opacity:0;transform:translateY(8px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+  .bubble-a b{color:var(--text)}
+  .viz.play .bubble-a{opacity:1;transform:none}
+  .bars{position:absolute;left:14px;right:14px;bottom:14px;top:14px;display:grid;gap:7px;align-content:start}
+  .bar-row{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim)}
+  .bar-row .n{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;background:var(--card2);color:var(--muted);flex:none;transition:background .35s,color .35s}
+  .bar-row .l{flex:1;height:8px;border-radius:99px;background:var(--card2);overflow:hidden}
+  .bar-row .l i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .7s var(--ease)}
+  .bar-row.on .n{background:var(--accent);color:var(--accent-ink)}
+
+  /* Как связано */
+  .loop{padding:8px 20px 64px}
+  .loop h2{text-align:center;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;margin:0 0 24px}
+  .chain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:stretch;list-style:none;margin:0;padding:0}
+  .chain li.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .chain b{display:block;margin-bottom:4px}
+  .chain span{color:var(--muted);font-size:15px}
+  .chain .ar{display:grid;place-items:center;color:var(--accent);font-size:26px}
+
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-size:14.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:880px){
+    .path{padding:22px}
+    .path-top .badge:last-child{display:none}
+    .bubble-a{right:14px}
+    .chain{grid-template-columns:1fr}
+    .chain .ar{transform:rotate(90deg)}
+    .chain li.step{text-align:center}
+    footer .wrap{justify-content:center;text-align:center}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    .wrap{padding:0 16px}
+    .bar{height:56px}
+    .logo{font-size:16px}
+    .l-long,.tg-txt{display:none}
+    .l-short{display:inline}
+    .tg{width:40px;height:40px;padding:0;justify-content:center;border:1px solid var(--line2);border-radius:12px;color:var(--accent2)}
+    .tg svg{width:19px;height:19px}
+
+    .hero{padding:28px 16px 18px}
+    .eyebrow{font-size:13px;padding:5px 12px;margin-bottom:14px}
+    h1{font-size:30px;margin-bottom:12px}
+    .lead{font-size:16px}
+
+    /* Две плитки рядом, как в приложении */
+    .paths{grid-template-columns:1fr 1fr;gap:10px;padding:14px 16px 28px}
+    .path{padding:16px 14px;border-radius:20px;gap:8px;min-height:198px}
+    .path:hover{transform:none}
+    .path:active{transform:scale(.97)}
+    .path-top,.path > p,.path ul,.viz{display:none}
+    .m-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:rgba(94,224,168,.16);color:var(--accent);margin-bottom:4px}
+    .m-ic svg{width:24px;height:24px}
+    .path.school .m-ic{background:rgba(83,200,240,.16);color:#9fe3f7}
+    .t-long{display:none}
+    .t-short{display:inline}
+    .path h2{font-size:20px}
+    .m-desc{display:block;color:var(--muted);font-size:14px;line-height:1.4}
+    .go{align-self:stretch;justify-content:center;min-height:42px;padding:0 12px;font-size:15px;border-radius:12px;margin-top:auto}
+
+    /* Как связано: компактный список */
+    .loop{padding:0 16px 32px}
+    .loop h2{font-size:22px;margin-bottom:14px}
+    .chain{gap:8px}
+    .chain .ar{display:none}
+    .chain li.step{display:grid;grid-template-columns:32px 1fr;column-gap:12px;text-align:left;padding:14px;border-radius:16px}
+    .chain .num{display:grid;place-items:center;grid-row:span 2;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-style:normal;font-weight:700;font-size:14px}
+    .chain b{font-size:15.5px;margin-bottom:2px}
+    .chain span{font-size:14px}
+    footer{padding:20px 0;font-size:14px}
+  }
+  @media (max-width:340px){
+    .paths{grid-template-columns:1fr}
+    .path{min-height:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+<link rel="stylesheet" href="assets/fx.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div></div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="./"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4z"/></svg></span><span class="l-long">ИИ-агенты на практике</span><span class="l-short">ИИ-агенты</span></a>
+    <a class="tg cta-glow" href="https://t.me/ngafitulin" target="_blank" rel="noopener" aria-label="Написать в Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 3-9.5 18-2.5-8-8-2.5z"/><path d="M22 3 10 13"/></svg><span class="live" aria-hidden="true"></span><span class="tg-txt">Написать в Telegram</span></a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero reveal">
+    <div class="hero-bot"></div>
+    <span class="eyebrow">Внедрение и обучение</span>
+    <h1>ИИ-агенты, которые <span class="hl">работают на вас</span></h1>
+    <p class="lead">Подключаю ИИ-агентов к бизнесу и учу работать с ними самостоятельно. Выберите, что вам ближе.</p>
+  </div>
+
+  <div class="wrap paths">
+    <a class="path reveal" href="business/">
+      <span class="m-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span>
+      <div class="path-top"><span class="badge">Для бизнеса</span><span class="badge">Пилот: 14 дней бесплатно</span></div>
+      <h2><span class="t-long">Сделаю агента под ваш бизнес</span><span class="t-short">Для бизнеса</span></h2>
+      <span class="m-desc">Бот с отчётами в Telegram. 14 дней бесплатно</span>
+      <p>Telegram-бот, который в любой момент отвечает, как идут дела: выручка, остатки, реклама, просадки.</p>
+      <div class="viz" id="viz-biz" aria-hidden="true">
+        <div class="bubble-q">Что с продажами за неделю?</div>
+        <div class="bubble-a"><b>412 000 ₽</b>, −8% к прошлой неделе.<br>A-102 закончился — пора поставку.</div>
+      </div>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Селлеры WB, Ozon, Яндекс Маркета, кафе и не только</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Подключение под ключ, доступ только на чтение</li>
+      </ul>
+      <span class="go"><span class="t-long">Для бизнеса</span><span class="t-short">Открыть</span> <span class="arr" aria-hidden="true">→</span></span>
+    </a>
+
+    <a class="path school reveal" href="school/">
+      <span class="m-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+      <div class="path-top"><span class="badge">Обучение</span><span class="badge">Первый поток</span></div>
+      <h2><span class="t-long">Научитесь работать с агентами сами</span><span class="t-short">Обучение</span></h2>
+      <span class="m-desc">Онлайн-курс: 7 модулей, от нуля до проекта</span>
+      <p>Онлайн-курс: от регистрации и первых запросов до скиллов, MCP и своего проекта.</p>
+      <div class="viz" id="viz-school" aria-hidden="true">
+        <div class="bars">
+          <div class="bar-row"><span class="n">1</span><span class="l"><i style="--w:92%"></i></span>Старт</div>
+          <div class="bar-row"><span class="n">3</span><span class="l"><i style="--w:74%"></i></span>Данные</div>
+          <div class="bar-row"><span class="n">5</span><span class="l"><i style="--w:55%"></i></span>MCP</div>
+          <div class="bar-row"><span class="n">7</span><span class="l"><i style="--w:38%"></i></span>Проект</div>
+        </div>
+      </div>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Презентации, парсинг, отчёты, скиллы</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Без программирования, на ваших задачах</li>
+      </ul>
+      <span class="go"><span class="t-long">Смотреть программу</span><span class="t-short">Открыть</span> <span class="arr" aria-hidden="true">→</span></span>
+    </a>
+  </div>
+
+  <section class="wrap loop">
+    <h2 class="reveal">Почему это одно целое</h2>
+    <ol class="chain">
+      <li class="step reveal"><i class="num" aria-hidden="true">1</i><b>Внедряю в реальном бизнесе</b><span>Боты с отчётами для селлеров и кафе работают на живых данных.</span></li>
+      <li class="ar reveal" aria-hidden="true">→</li>
+      <li class="step reveal"><i class="num" aria-hidden="true">2</i><b>Разбираю это в курсе</b><span>Вы учитесь на настоящих задачах, а не на учебных примерах.</span></li>
+      <li class="ar reveal" aria-hidden="true">→</li>
+      <li class="step reveal"><i class="num" aria-hidden="true">3</i><b>Вы внедряете у себя</b><span>Сами или с моей помощью — под ключ.</span></li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>ИИ-агенты на практике</span>
+    <span><a href="business/">Для бизнеса</a> · <a href="school/">Обучение</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {threshold:.12}) : null;
+  document.querySelectorAll('.reveal').forEach(function(el, i){
+    var p = el.parentElement;
+    if(p.classList.contains('paths') || p.classList.contains('chain'))
+      el.style.transitionDelay = [].indexOf.call(p.children, el) * 110 + 'ms';
+    if(io) io.observe(el); else el.classList.add('in');
+  });
+
+  /* Подсветка карточек за курсором */
+  document.querySelectorAll('.path').forEach(function(c){
+    c.addEventListener('pointermove', function(e){
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  /* Мини-анимации: ответ бота и прогресс по модулям, по кругу */
+  var biz = document.getElementById('viz-biz');
+  var rows = [].slice.call(document.querySelectorAll('#viz-school .bar-row'));
+  function fillRows(on){
+    rows.forEach(function(r){
+      var i = r.querySelector('i');
+      r.classList.toggle('on', on);
+      i.style.width = on ? i.style.getPropertyValue('--w') : '0';
+    });
+  }
+  if(reduce){ biz.classList.add('play'); fillRows(true); return; }
+  function cycle(){
+    biz.classList.remove('play'); fillRows(false);
+    setTimeout(function(){ biz.classList.add('play'); }, 900);
+    rows.forEach(function(r, k){
+      setTimeout(function(){
+        var i = r.querySelector('i');
+        r.classList.add('on'); i.style.width = i.style.getPropertyValue('--w');
+      }, 700 + k * 450);
+    });
+  }
+  cycle();
+  setInterval(cycle, 7000);
+})();
+</script>
+<script src="assets/fx.js" data-page="hub"></script>
+</body>
+</html>

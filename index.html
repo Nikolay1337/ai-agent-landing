@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ИИ-агенты на практике: внедрение в бизнес и обучение</title>
-<meta name="description" content="Подключаю ИИ-агентов к бизнесу — Telegram-бот с отчётами для селлеров и кафе — и учу работать с агентами самостоятельно.">
-<meta property="og:title" content="ИИ-агенты, которые работают на вас">
-<meta property="og:description" content="Внедрение ИИ-агента в ваш бизнес или онлайн-обучение работе с агентами.">
+<title>Школа ИИ-агентов — живой онлайн-курс в мини-группах по 4 человека</title>
+<meta name="description" content="Живой онлайн-курс по работе с ИИ: документы, таблицы и презентации с ИИ, настройка ИИ-агента и MCP, индивидуальный проект. Мини-группы по 4 человека, занятия 3 раза в неделю в 19:00 по Москве.">
+<meta property="og:title" content="Школа ИИ-агентов: от первого запроса до своего проекта">
+<meta property="og:description" content="Живые занятия в мини-группах по 4 человека. Офис с ИИ, ИИ-агент и MCP, индивидуальный проект.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0b1014">
 <!-- Сюда вставьте счётчик Яндекс Метрики -->
@@ -17,146 +17,248 @@
     --text:#eaf2f4; --muted:#a9bcc3; --dim:#7f959d;
     --accent:#5ee0a8; --accent2:#9af0c9; --accent-ink:#04140d;
     --glow:rgba(94,224,168,.38);
+    --radius:16px;
     --ease:cubic-bezier(.22,1,.36,1);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.55;font-size:17px;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.55;font-size:17px;overflow-x:hidden}
   a{color:var(--accent2)}
   ::selection{background:var(--accent);color:var(--accent-ink)}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 20px;position:relative;width:100%}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px;position:relative}
 
   .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-  .orb{position:absolute;width:600px;height:600px;border-radius:50%;filter:blur(120px);opacity:.15;background:var(--accent);animation:float 22s var(--ease) infinite alternate}
-  .orb.o1{top:-220px;left:-180px}
-  .orb.o2{bottom:-260px;right:-220px;background:#53c8f0;opacity:.12;animation-duration:28s}
-  @keyframes float{to{transform:translate(120px,80px) scale(1.12)}}
+  .orb{position:absolute;width:560px;height:560px;border-radius:50%;filter:blur(110px);opacity:.13;background:var(--accent);animation:float 20s var(--ease) infinite alternate}
+  .orb.o1{top:-200px;right:-160px}
+  .orb.o2{top:50%;left:-240px;background:#53c8f0;opacity:.12;animation-duration:26s}
+  @keyframes float{to{transform:translate(-110px,70px) scale(1.12)}}
 
-  header{border-bottom:1px solid var(--line);background:rgba(11,16,20,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}
+  header{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(11,16,20,.72);border-bottom:1px solid var(--line)}
   .bar{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
   .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none;color:var(--text)}
   .logo-mark{width:30px;height:30px;border-radius:9px;background:var(--accent);display:grid;place-items:center;color:var(--accent-ink)}
   .logo-mark svg{width:18px;height:18px}
-  .tg{color:var(--text);text-decoration:none;font-size:15px;font-weight:600;padding:10px 18px;border-radius:999px;transition:color .25s,box-shadow .3s}
-  .tg:hover{color:var(--text)}
-  .tg{display:inline-flex;align-items:center;gap:8px}
-  .tg svg{width:18px;height:18px}
-  .l-short,.t-short,.m-ic,.m-desc,.chain .num{display:none}
+  nav.links{display:flex;gap:6px}
+  nav.links a{color:var(--muted);text-decoration:none;font-size:15px;padding:8px 12px;border-radius:8px;position:relative;transition:color .25s}
+  nav.links a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+  nav.links a:hover{color:var(--text)}
+  nav.links a:hover::after{transform:scaleX(1)}
 
-  main{flex:1}
-  .hero{text-align:center;padding:40px 20px 36px}
+  .btn{--b:var(--accent);position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:12px;border:1px solid var(--b);background:var(--b);color:var(--accent-ink);font:inherit;font-weight:650;text-decoration:none;cursor:pointer;
+    transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .3s,color .3s,border-color .3s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px var(--glow),0 0 0 4px rgba(94,224,168,.14)}
+  .btn:active{transform:translateY(0) scale(.98)}
+  .btn .arr{display:inline-block;transition:transform .35s var(--ease)}
+  .btn:hover .arr{transform:translateX(4px)}
+  .btn::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);transition:left .7s var(--ease)}
+  .btn:hover::before{left:130%}
+  .bar .btn .short{display:none}
+  .btn.ghost{background:transparent;color:var(--text);border-color:var(--line2)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent2);box-shadow:0 0 0 4px rgba(94,224,168,.1)}
+  .btn.ghost::before{background:linear-gradient(100deg,transparent,rgba(94,224,168,.2),transparent)}
+  .ripple{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.45);animation:rip .6s var(--ease) forwards;pointer-events:none}
+  .btn.ghost .ripple{background:rgba(94,224,168,.35)}
+  @keyframes rip{to{transform:scale(4);opacity:0}}
+  .btn:focus-visible,.chip:focus-visible,.mod-head:focus-visible,input:focus-visible,select:focus-visible,nav.links a:focus-visible,.logo:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+
+  .hero{padding:72px 0 56px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
   .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--accent2);border:1px solid var(--line2);background:rgba(94,224,168,.08);padding:6px 14px;border-radius:999px;margin-bottom:22px}
-  h1{font-size:clamp(34px,5.4vw,60px);line-height:1.06;letter-spacing:-.03em;margin:0 auto 18px;max-width:860px}
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--glow);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(94,224,168,.55)}70%{box-shadow:0 0 0 10px rgba(94,224,168,0)}100%{box-shadow:0 0 0 0 rgba(94,224,168,0)}}
+  h1{font-size:clamp(34px,5vw,56px);line-height:1.07;letter-spacing:-.03em;margin:0 0 20px}
   h1 .hl{color:var(--accent)}
-  .lead{font-size:clamp(18px,2vw,21px);color:var(--muted);max-width:640px;margin:0 auto}
+  .lead{font-size:clamp(18px,2vw,20px);color:var(--muted);max-width:580px;margin:0 0 30px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;color:var(--muted);font-size:15px}
+  .facts b{display:block;color:var(--text);font-size:22px;letter-spacing:-.01em}
 
-  /* Развилка */
-  .paths{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:24px 20px 56px}
-  .path{position:relative;display:flex;flex-direction:column;gap:18px;padding:28px;border-radius:24px;background:var(--card);border:1px solid var(--line2);text-decoration:none;color:inherit;overflow:hidden;
-    transition:transform .5s var(--ease),border-color .3s,box-shadow .5s var(--ease)}
-  .path::before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(94,224,168,.16),transparent 60%);opacity:0;transition:opacity .35s;pointer-events:none}
-  .path:hover{transform:translateY(-8px);border-color:var(--accent);box-shadow:0 30px 60px -30px var(--glow)}
-  .path:hover::before{opacity:1}
-  .path:focus-visible{outline:2px solid var(--accent2);outline-offset:4px}
-  .path-top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative}
-  .badge{font-size:13.5px;padding:5px 12px;border-radius:99px;border:1px solid var(--line2);color:var(--muted)}
-  .path h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;line-height:1.12;margin:0;position:relative}
-  .path p{color:var(--muted);margin:0;position:relative}
-  .path ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;position:relative}
-  .path li{display:flex;gap:10px;color:var(--muted);font-size:15.5px}
-  .path li svg{flex:none;width:18px;height:18px;color:var(--accent);margin-top:3px}
-  .go{margin-top:auto;display:inline-flex;align-items:center;gap:10px;align-self:flex-start;min-height:50px;padding:0 24px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:650;position:relative;transition:box-shadow .35s var(--ease)}
-  .path:hover .go{box-shadow:0 12px 30px -10px var(--glow),0 0 0 4px rgba(94,224,168,.14)}
-  .go .arr{transition:transform .35s var(--ease)}
-  .path:hover .go .arr{transform:translateX(5px)}
-  .path.school .go{background:transparent;color:var(--text);border:1px solid var(--line2)}
-  .path.school:hover .go{border-color:var(--accent);color:var(--accent2)}
+  /* Демо: задача агенту */
+  .demo{background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:18px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+  .demo-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .demo-title{font-size:14px;color:var(--dim)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line2);background:var(--card2);color:var(--muted);font:inherit;font-size:14px;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+  .chip:hover{color:var(--text);border-color:var(--accent)}
+  .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .msg-you{margin-left:auto;max-width:88%;background:rgba(94,224,168,.16);border:1px solid rgba(94,224,168,.35);border-radius:16px 4px 16px 16px;padding:12px 14px;font-size:15px;line-height:1.5}
+  .agent{margin-top:14px;display:grid;gap:8px;min-height:212px}
+  .stepline{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--muted);opacity:0;transform:translateY(6px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+  .stepline.show{opacity:1;transform:none}
+  .stepline .st{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;margin-top:1px;transition:background .3s,border-color .3s}
+  .stepline .st svg{width:12px;height:12px;opacity:0;color:var(--accent-ink);transition:opacity .3s}
+  .stepline.done .st{background:var(--accent);border-color:var(--accent)}
+  .stepline.done .st svg{opacity:1}
+  .stepline.run .st{border-color:var(--accent);border-top-color:transparent;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .result{margin-top:6px;display:flex;gap:12px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;opacity:0;transform:scale(.97);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+  .result.show{opacity:1;transform:none}
+  .result .file{flex:none;width:42px;height:42px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center}
+  .result .file svg{width:22px;height:22px}
+  .result b{display:block;font-size:15px}
+  .result span{font-size:13.5px;color:var(--dim)}
+  .demo-note{font-size:13px;color:var(--dim);margin:12px 2px 0}
 
-  /* Мини-визуалы */
-  .viz{position:relative;height:150px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;padding:14px}
-  .bubble-q{position:absolute;right:14px;top:14px;background:rgba(94,224,168,.16);border:1px solid rgba(94,224,168,.35);border-radius:14px 4px 14px 14px;padding:7px 11px;font-size:13.5px}
-  .bubble-a{position:absolute;left:14px;top:58px;right:40px;background:var(--card);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:9px 12px;font-size:13.5px;color:var(--muted);line-height:1.45;opacity:0;transform:translateY(8px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-  .bubble-a b{color:var(--text)}
-  .viz.play .bubble-a{opacity:1;transform:none}
-  .bars{position:absolute;left:14px;right:14px;bottom:14px;top:14px;display:grid;gap:7px;align-content:start}
-  .bar-row{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim)}
-  .bar-row .n{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;background:var(--card2);color:var(--muted);flex:none;transition:background .35s,color .35s}
-  .bar-row .l{flex:1;height:8px;border-radius:99px;background:var(--card2);overflow:hidden}
-  .bar-row .l i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .7s var(--ease)}
-  .bar-row.on .n{background:var(--accent);color:var(--accent-ink)}
+  section{padding:72px 0}
+  section.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.025em;line-height:1.12;margin:0 0 12px}
+  .sub{color:var(--muted);max-width:660px;margin:0 0 32px}
 
-  /* Как связано */
-  .loop{padding:8px 20px 64px}
-  .loop h2{text-align:center;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;margin:0 0 24px}
-  .chain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:stretch;list-style:none;margin:0;padding:0}
-  .chain li.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
-  .chain b{display:block;margin-bottom:4px}
-  .chain span{color:var(--muted);font-size:15px}
-  .chain .ar{display:grid;place-items:center;color:var(--accent);font-size:26px}
+  .who{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .who .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;position:relative;overflow:hidden;transition:transform .4s var(--ease),border-color .3s,box-shadow .4s var(--ease)}
+  .who .card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(94,224,168,.14),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+  .who .card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 18px 40px -22px var(--glow)}
+  .who .card:hover::before{opacity:1}
+  .who .ic{width:42px;height:42px;border-radius:12px;background:rgba(94,224,168,.14);color:var(--accent);display:grid;place-items:center;margin-bottom:14px}
+  .who .ic svg{width:22px;height:22px}
+  .who strong{display:block;font-size:18px;margin-bottom:6px}
+  .who span{color:var(--muted);font-size:15px}
 
-  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-size:14.5px}
+  /* Программа */
+  .prog-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
+  .track{position:sticky;top:96px}
+  .track-bar{height:8px;border-radius:99px;background:var(--card2);overflow:hidden;margin:16px 0 10px}
+  .track-fill{height:100%;width:14%;background:var(--accent);border-radius:99px;transition:width .6s var(--ease)}
+  .track-txt{font-size:14px;color:var(--dim)}
+  .phases{display:grid;gap:8px;margin-top:22px}
+  .phase{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--muted)}
+  .phase i{width:10px;height:10px;border-radius:3px;flex:none}
+  .ph-p i{background:var(--accent)}
+  .ph-t i{background:#53c8f0}
+  .ph-f i{background:#e9c46a}
+  .mods{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .mod{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);transition:border-color .3s,box-shadow .4s var(--ease)}
+  .mod.open{border-color:var(--accent);box-shadow:0 18px 44px -28px var(--glow)}
+  .mod-head{width:100%;display:flex;gap:14px;align-items:center;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:16px 18px;cursor:pointer;border-radius:var(--radius)}
+  .mod-n{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--card2);color:var(--muted);transition:background .3s,color .3s}
+  .mod.open .mod-n{background:var(--accent);color:var(--accent-ink)}
+  .mod-t{flex:1;min-width:0}
+  .mod-t b{display:block;font-size:17px}
+  .mod-t span{font-size:14px;color:var(--dim)}
+  .tag{flex:none;font-size:12.5px;padding:3px 10px;border-radius:99px;border:1px solid var(--line2);color:var(--muted)}
+  .tag.p{border-color:rgba(94,224,168,.5);color:var(--accent2)}
+  .tag.f{border-color:rgba(233,196,106,.55);color:#f0d68f}
+  .chev{flex:none;width:20px;height:20px;color:var(--dim);transition:transform .4s var(--ease)}
+  .mod.open .chev{transform:rotate(180deg);color:var(--accent)}
+  .mod-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+  .mod.open .mod-body{grid-template-rows:1fr}
+  .mod-body > div{overflow:hidden}
+  .mod-inner{padding:0 18px 18px 68px}
+  .mod-inner ul{margin:0 0 12px;padding:0;list-style:none;display:grid;gap:7px;color:var(--muted);font-size:15.5px}
+  .mod-inner li{display:flex;gap:10px}
+  .mod-inner li::before{content:"–";color:var(--dim)}
+  .outcome{display:flex;gap:10px;align-items:flex-start;background:rgba(94,224,168,.1);border:1px solid rgba(94,224,168,.3);border-radius:10px;padding:10px 12px;font-size:15px}
+  .outcome svg{flex:none;width:18px;height:18px;color:var(--accent);margin-top:2px}
+
+  /* Формат */
+  .fmt{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;list-style:none;margin:0;padding:0}
+  .fmt li{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .fmt svg{width:24px;height:24px;color:var(--accent);margin-bottom:10px}
+  .fmt b{display:block;margin-bottom:4px}
+  .fmt span{color:var(--muted);font-size:15px}
+
+  /* Автор-практик */
+  .proof{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;background:var(--card);border:1px solid var(--line2);border-radius:22px;padding:30px}
+  .proof h2{font-size:clamp(24px,3vw,32px)}
+  .proof p{color:var(--muted);margin:0 0 20px}
+  .mini-chat{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:8px;font-size:14.5px}
+  .mini-chat .q{justify-self:end;background:rgba(94,224,168,.16);border:1px solid rgba(94,224,168,.35);border-radius:14px 4px 14px 14px;padding:8px 12px}
+  .mini-chat .a{background:var(--card);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:10px 12px;white-space:pre-line;color:var(--muted)}
+
+  /* Запись */
+  .form-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  form{display:grid;gap:16px;background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:24px}
+  label{font-weight:600;font-size:15px;display:grid;gap:7px}
+  input,select{font:inherit;min-height:48px;padding:0 14px;border:1px solid var(--line2);border-radius:10px;background:var(--bg2);color:var(--text);transition:border-color .25s,box-shadow .25s}
+  input::placeholder{color:var(--dim)}
+  input:hover,select:hover{border-color:#4a6470}
+  input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(94,224,168,.18);outline:none}
+  .err{font-size:13px;color:#f2a29a;margin:-8px 0 0;min-height:0}
+  .hint{font-size:14px;color:var(--dim);margin:0}
+  .perks{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+  .perks li{display:flex;gap:12px;align-items:flex-start;color:var(--muted)}
+  .perks svg{flex:none;width:22px;height:22px;color:var(--accent);margin-top:2px}
+
+  /* Тарифы */
+  .plans{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:900px}
+  .plan{position:relative;display:flex;flex-direction:column;gap:14px;background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:26px;transition:transform .4s var(--ease),border-color .3s,box-shadow .4s var(--ease)}
+  .plan:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 22px 50px -30px var(--glow)}
+  .plan.top{border-color:var(--accent)}
+  .plan-badge{position:absolute;top:-13px;left:24px;background:var(--accent);color:var(--accent-ink);font-size:13px;font-weight:700;padding:4px 12px;border-radius:99px}
+  .plan h3{margin:0;font-size:22px;letter-spacing:-.01em}
+  .plan .for{margin:0;color:var(--muted);font-size:15px}
+  .price{font-size:40px;font-weight:750;letter-spacing:-.03em;line-height:1}
+  .price small{font-size:15px;font-weight:500;color:var(--dim);letter-spacing:0;margin-left:6px}
+  .plan ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;color:var(--muted);font-size:15.5px;flex:1}
+  .plan li{display:flex;gap:10px;align-items:flex-start}
+  .plan li svg{flex:none;width:18px;height:18px;color:var(--accent);margin-top:3px}
+  .plan li.no{color:var(--dim)}
+  .plan li.no svg{color:var(--dim)}
+  .plan .btn{width:100%}
+  .pay-note{color:var(--dim);font-size:14px;margin:18px 0 0;max-width:900px}
+
+  /* FAQ */
+  .faq{display:grid;gap:10px;max-width:820px}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:0 18px;transition:border-color .3s}
+  .faq details[open]{border-color:var(--accent)}
+  .faq summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:650;display:flex;justify-content:space-between;gap:14px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--accent);font-size:22px;line-height:1;transition:transform .3s var(--ease)}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq details p{margin:0 0 16px;color:var(--muted);font-size:15.5px}
+
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--dim);font-size:14.5px}
   footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
   .reveal.in{opacity:1;transform:none}
 
   @media (max-width:880px){
-    .path{padding:22px}
-    .path-top .badge:last-child{display:none}
-    .bubble-a{right:14px}
-    .chain{grid-template-columns:1fr}
-    .chain .ar{transform:rotate(90deg)}
-    .chain li.step{text-align:center}
+    .hero,.form-wrap,.prog-wrap,.proof,.plans{grid-template-columns:1fr}
+    .plans,.faq{margin-left:auto;margin-right:auto}
+    .who{grid-template-columns:1fr}
+    .fmt{grid-template-columns:1fr 1fr}
+    nav.links{display:none}
+    .hero{padding:48px 0 40px;text-align:center;gap:36px}
+    .lead,.sub{margin-left:auto;margin-right:auto}
+    .cta-row,.facts{justify-content:center}
+    section h2,section .sub{text-align:center}
+    .track{position:static;text-align:center}
+    .phases{width:fit-content;margin:22px auto 0}
+    .who .card{text-align:center}
+    .who .ic{margin-left:auto;margin-right:auto}
+    .form-wrap > div{text-align:center}
+    .perks{width:fit-content;max-width:100%;margin:0 auto;text-align:left}
+    .proof{text-align:center;padding:24px}
+    .proof h2{text-align:center}
     footer .wrap{justify-content:center;text-align:center}
   }
-  @media (max-width:640px){
+  @media (max-width:520px){
     body{font-size:16px}
     .wrap{padding:0 16px}
-    .bar{height:56px}
-    .logo{font-size:16px}
-    .l-long,.tg-txt{display:none}
-    .l-short{display:inline}
-    .tg{width:40px;height:40px;padding:0;justify-content:center;border:1px solid var(--line2);border-radius:12px;color:var(--accent2)}
-    .tg svg{width:19px;height:19px}
-
-    .hero{padding:28px 16px 18px}
-    .eyebrow{font-size:13px;padding:5px 12px;margin-bottom:14px}
-    h1{font-size:30px;margin-bottom:12px}
-    .lead{font-size:16px}
-
-    /* Две плитки рядом, как в приложении */
-    .paths{grid-template-columns:1fr 1fr;gap:10px;padding:14px 16px 28px}
-    .path{padding:16px 14px;border-radius:20px;gap:8px;min-height:198px}
-    .path:hover{transform:none}
-    .path:active{transform:scale(.97)}
-    .path-top,.path > p,.path ul,.viz{display:none}
-    .m-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:rgba(94,224,168,.16);color:var(--accent);margin-bottom:4px}
-    .m-ic svg{width:24px;height:24px}
-    .path.school .m-ic{background:rgba(83,200,240,.16);color:#9fe3f7}
-    .t-long{display:none}
-    .t-short{display:inline}
-    .path h2{font-size:20px}
-    .m-desc{display:block;color:var(--muted);font-size:14px;line-height:1.4}
-    .go{align-self:stretch;justify-content:center;min-height:42px;padding:0 12px;font-size:15px;border-radius:12px;margin-top:auto}
-
-    /* Как связано: компактный список */
-    .loop{padding:0 16px 32px}
-    .loop h2{font-size:22px;margin-bottom:14px}
-    .chain{gap:8px}
-    .chain .ar{display:none}
-    .chain li.step{display:grid;grid-template-columns:32px 1fr;column-gap:12px;text-align:left;padding:14px;border-radius:16px}
-    .chain .num{display:grid;place-items:center;grid-row:span 2;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-style:normal;font-weight:700;font-size:14px}
-    .chain b{font-size:15.5px;margin-bottom:2px}
-    .chain span{font-size:14px}
-    footer{padding:20px 0;font-size:14px}
-  }
-  @media (max-width:340px){
-    .paths{grid-template-columns:1fr}
-    .path{min-height:0}
+    section{padding:52px 0}
+    .bar{height:58px}
+    .logo{font-size:15px;white-space:nowrap}
+    .logo-mark{width:26px;height:26px}
+    .bar .btn{min-height:40px;padding:0 12px;font-size:13.5px;white-space:nowrap;flex:none}
+    .bar .btn .long{display:none}
+    .bar .btn .short{display:inline}
+    h1{font-size:32px}
+    .cta-row .btn{flex:1 1 100%}
+    .hero{padding:32px 16px 36px;gap:28px}
+    .lead{font-size:16.5px;margin-bottom:22px}
+    .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px;font-size:12.5px;line-height:1.3}
+    .facts > div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px}
+    .facts b{font-size:15px;margin-bottom:2px}
+    .fmt{grid-template-columns:1fr}
+    .mod-inner{padding:0 16px 16px 16px}
+    .tag{display:none}
+    form{padding:18px}
+    .demo{padding:14px;text-align:left}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
     .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
   }
 </style>
 <link rel="stylesheet" href="assets/fx.css">
@@ -166,94 +268,309 @@
 
 <header>
   <div class="wrap bar">
-    <a class="logo" href="./"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4z"/></svg></span><span class="l-long">ИИ-агенты на практике</span><span class="l-short">ИИ-агенты</span></a>
-    <a class="tg cta-glow" href="https://t.me/ngafitulin" target="_blank" rel="noopener" aria-label="Написать в Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 3-9.5 18-2.5-8-8-2.5z"/><path d="M22 3 10 13"/></svg><span class="live" aria-hidden="true"></span><span class="tg-txt">Написать в Telegram</span></a>
+    <a class="logo" href="#top" title="Наверх"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>Школа ИИ-агентов</a>
+    <nav class="links" aria-label="Разделы">
+      <a href="#program">Программа</a>
+      <a href="#format">Формат</a>
+      <a href="#plans">Тарифы</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <a class="btn ghost cta-glow" href="#plans"><span class="long">Выбрать тариф</span><span class="short">Тарифы</span></a>
   </div>
 </header>
 
-<main>
-  <div class="wrap hero reveal">
-    <div class="hero-bot"></div>
-    <span class="eyebrow">Внедрение и обучение</span>
-    <h1>ИИ-агенты, которые <span class="hl">работают на вас</span></h1>
-    <p class="lead">Подключаю ИИ-агентов к бизнесу и учу работать с ними самостоятельно. Выберите, что вам ближе.</p>
+<main id="top">
+  <div class="wrap hero">
+    <div class="reveal">
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Живой онлайн-курс · набираем первые группы</span>
+      <h1>Научитесь работать с ИИ: от документов до <span class="hl">своего ИИ-агента</span></h1>
+      <p class="lead">Документы, таблицы и презентации с ИИ, настройка ИИ-агента и подключение сервисов через MCP, а в финале — ваш собственный проект. Вживую, в группе из 4 человек, без программирования.</p>
+      <div class="cta-row">
+        <a class="btn" href="#plans">Выбрать тариф <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#program">Смотреть программу</a>
+      </div>
+      <div class="facts">
+        <div><b>4 человека</b>в группе</div>
+        <div><b>3 раза</b>в неделю, 19:00 МСК</div>
+        <div><b>Свой проект</b>у каждого</div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="demo" aria-label="Пример: как агент выполняет задачу">
+        <div class="demo-top">
+          <span class="demo-title">Что вы будете поручать агенту</span>
+          <div class="chips" role="group" aria-label="Пример задачи">
+            <button class="chip" type="button" data-task="0" aria-pressed="true">Презентация</button>
+            <button class="chip" type="button" data-task="1" aria-pressed="false">Таблица</button>
+            <button class="chip" type="button" data-task="2" aria-pressed="false">Скилл</button>
+          </div>
+        </div>
+        <div class="msg-you" id="demo-q"></div>
+        <div class="agent" id="demo-steps" aria-live="polite"></div>
+        <p class="demo-note">Так выглядит работа ИИ-агента изнутри. На курсе вы настроите такого себе.</p>
+      </div>
+    </div>
   </div>
 
-  <div class="wrap paths">
-    <a class="path reveal" href="business/">
-      <span class="m-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span>
-      <div class="path-top"><span class="badge">Для бизнеса</span><span class="badge">Пилот: 14 дней бесплатно</span></div>
-      <h2><span class="t-long">Сделаю агента под ваш бизнес</span><span class="t-short">Для бизнеса</span></h2>
-      <span class="m-desc">Бот с отчётами в Telegram. 14 дней бесплатно</span>
-      <p>Telegram-бот, который в любой момент отвечает, как идут дела: выручка, остатки, реклама, просадки.</p>
-      <div class="viz" id="viz-biz" aria-hidden="true">
-        <div class="bubble-q">Что с продажами за неделю?</div>
-        <div class="bubble-a"><b>412 000 ₽</b>, −8% к прошлой неделе.<br>A-102 закончился — пора поставку.</div>
-      </div>
-      <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Селлеры WB, Ozon, Яндекс Маркета, кафе и не только</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Подключение под ключ, доступ только на чтение</li>
-      </ul>
-      <span class="go"><span class="t-long">Для бизнеса</span><span class="t-short">Открыть</span> <span class="arr" aria-hidden="true">→</span></span>
-    </a>
-
-    <a class="path school reveal" href="school/">
-      <span class="m-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
-      <div class="path-top"><span class="badge">Обучение</span><span class="badge">Первый поток</span></div>
-      <h2><span class="t-long">Научитесь работать с агентами сами</span><span class="t-short">Обучение</span></h2>
-      <span class="m-desc">Онлайн-курс: 7 модулей, от нуля до проекта</span>
-      <p>Онлайн-курс: от регистрации и первых запросов до скиллов, MCP и своего проекта.</p>
-      <div class="viz" id="viz-school" aria-hidden="true">
-        <div class="bars">
-          <div class="bar-row"><span class="n">1</span><span class="l"><i style="--w:92%"></i></span>Старт</div>
-          <div class="bar-row"><span class="n">3</span><span class="l"><i style="--w:74%"></i></span>Данные</div>
-          <div class="bar-row"><span class="n">5</span><span class="l"><i style="--w:55%"></i></span>MCP</div>
-          <div class="bar-row"><span class="n">7</span><span class="l"><i style="--w:38%"></i></span>Проект</div>
+  <section class="alt">
+    <div class="wrap">
+      <h2 class="reveal">Кому подойдёт</h2>
+      <p class="sub reveal">Опыт с нейросетями не нужен. Достаточно уверенно пользоваться компьютером и хотеть, чтобы рутину делал ИИ.</p>
+      <div class="who">
+        <div class="card reveal">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-6h6v6"/></svg></div>
+          <strong>Предпринимателю</strong>
+          <span>Отчёты, презентации, коммерческие предложения и разбор данных — без лишнего сотрудника.</span>
+        </div>
+        <div class="card reveal">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
+          <strong>Специалисту в найме</strong>
+          <span>Аналитику, маркетологу, менеджеру: рутина за минуты, а у вас — время на то, за что ценят.</span>
+        </div>
+        <div class="card reveal">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M5.6 5.6l2.1 2.1"/><path d="M3 12h3"/><circle cx="12" cy="13" r="5"/><path d="M12 11v2l1.5 1.5"/></svg></div>
+          <strong>Тем, кто только начинает</strong>
+          <span>Разберётесь, что такое ИИ, модель и агент, и начнёте пользоваться им в работе с первого занятия.</span>
         </div>
       </div>
-      <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Презентации, парсинг, отчёты, скиллы</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Без программирования, на ваших задачах</li>
-      </ul>
-      <span class="go"><span class="t-long">Смотреть программу</span><span class="t-short">Открыть</span> <span class="arr" aria-hidden="true">→</span></span>
-    </a>
-  </div>
+    </div>
+  </section>
 
-  <section class="wrap loop">
-    <h2 class="reveal">Почему это одно целое</h2>
-    <ol class="chain">
-      <li class="step reveal"><i class="num" aria-hidden="true">1</i><b>Внедряю в реальном бизнесе</b><span>Боты с отчётами для селлеров и кафе работают на живых данных.</span></li>
-      <li class="ar reveal" aria-hidden="true">→</li>
-      <li class="step reveal"><i class="num" aria-hidden="true">2</i><b>Разбираю это в курсе</b><span>Вы учитесь на настоящих задачах, а не на учебных примерах.</span></li>
-      <li class="ar reveal" aria-hidden="true">→</li>
-      <li class="step reveal"><i class="num" aria-hidden="true">3</i><b>Вы внедряете у себя</b><span>Сами или с моей помощью — под ключ.</span></li>
-    </ol>
+  <section id="program">
+    <div class="wrap prog-wrap">
+      <div class="track reveal">
+        <h2>Программа</h2>
+        <p class="sub">Три модуля: от первых задач в офисе до своего проекта с ИИ-агентом. Нажмите на модуль, чтобы раскрыть.</p>
+        <div class="track-bar" aria-hidden="true"><div class="track-fill" id="track-fill"></div></div>
+        <div class="track-txt" id="track-txt">Модуль 1 из 3</div>
+        <div class="phases">
+          <div class="phase ph-p"><i aria-hidden="true"></i>Модуль 1: ИИ в офисной работе</div>
+          <div class="phase ph-t"><i aria-hidden="true"></i>Модуль 2: свой ИИ-агент</div>
+          <div class="phase ph-f"><i aria-hidden="true"></i>Модуль 3: индивидуальный проект</div>
+        </div>
+      </div>
+
+      <ol class="mods" id="mods">
+        <li class="mod open">
+          <button class="mod-head" type="button" aria-expanded="true" aria-controls="m1" id="h1b">
+            <span class="mod-n">1</span>
+            <span class="mod-t"><b>Офис + ИИ</b><span>Документы, таблицы и презентации</span></span>
+            <span class="tag p">только «Полный»</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="mod-body" id="m1" role="region" aria-labelledby="h1b"><div><div class="mod-inner">
+            <ul>
+              <li>Что такое ИИ на практике и как ставить ему задачу</li>
+              <li>Документы: письма, отчёты и правки текста с ИИ</li>
+              <li>Таблицы: формулы, сводные и анализ данных с ИИ</li>
+              <li>Презентации: от тезисов до готовых слайдов</li>
+              <li>Работаем в Microsoft Office или в бесплатных онлайн-аналогах</li>
+            </ul>
+            <div class="outcome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Рутина в документах, таблицах и презентациях занимает минуты</div>
+          </div></div></div>
+        </li>
+        <li class="mod">
+          <button class="mod-head" type="button" aria-expanded="false" aria-controls="m2" id="h2b">
+            <span class="mod-n">2</span>
+            <span class="mod-t"><b>Окружение и ИИ-агент</b><span>Модель, агент, контекст, MCP</span></span>
+            <span class="tag p">оба тарифа</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="mod-body" id="m2" role="region" aria-labelledby="h2b"><div><div class="mod-inner">
+            <ul>
+              <li>Модель, агент, контекст и MCP — простыми словами</li>
+              <li>Настраиваем аккаунты и десктоп-приложение</li>
+              <li>Агент работает с файлами и задачами: правила безопасности</li>
+              <li>Подключаем сервисы через MCP, например GitHub</li>
+              <li>Защищаем идею своего проекта</li>
+            </ul>
+            <div class="outcome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ваш ИИ-агент настроен и подключён к нужным сервисам</div>
+          </div></div></div>
+        </li>
+        <li class="mod">
+          <button class="mod-head" type="button" aria-expanded="false" aria-controls="m3" id="h3b">
+            <span class="mod-n">3</span>
+            <span class="mod-t"><b>Индивидуальный проект</b><span>Своя задача от идеи до демо</span></span>
+            <span class="tag f">оба тарифа</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="mod-body" id="m3" role="region" aria-labelledby="h3b"><div><div class="mod-inner">
+            <ul>
+              <li>Выбираем задачу из вашей работы или жизни</li>
+              <li>Раскладываем проект на шаги для агента</li>
+              <li>Делаем проект вместе с агентом, разбираем затыки</li>
+              <li>Демо-день: показываем результат группе</li>
+            </ul>
+            <div class="outcome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Готовый проект, который можно показать</div>
+          </div></div></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="format" class="alt">
+    <div class="wrap">
+      <h2 class="reveal">Формат</h2>
+      <p class="sub reveal">Не записи, а живые занятия: преподаватель видит экран каждого и помогает сразу.</p>
+      <ul class="fmt">
+        <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3V9z"/></svg><b>Живые созвоны</b><span>3 раза в неделю в 19:00 по Москве, по 45 минут. Демонстрация экрана у каждого участника.</span></li>
+        <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M15 20a4.5 4.5 0 0 1 6-4.2"/></svg><b>4 человека в группе</b><span>Каждого услышат, ни один вопрос не потеряется.</span></li>
+        <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><b>Чат группы</b><span>В Telegram: вопросы между занятиями, примеры, обмен опытом.</span></li>
+        <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4"/><path d="M8 20h8"/></svg><b>Без лишних покупок</b><span>Нет Microsoft Office? Покажем бесплатные онлайн-аналоги.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="plans">
+    <div class="wrap">
+      <h2 class="reveal">Тарифы</h2>
+      <p class="sub reveal">Цена первых групп. Оплата 100% перед стартом, после оплаты на почту придут расписание, программа и ссылка на занятия.</p>
+      <div class="plans">
+        <div class="plan top reveal">
+          <span class="plan-badge">Рекомендуем</span>
+          <h3>Полный</h3>
+          <p class="for">Если хотите уверенно работать с ИИ и в офисных задачах, и с агентом.</p>
+          <div class="price">20 000 ₽<small>за курс</small></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 1: Офис + ИИ</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 2: окружение и ИИ-агент, MCP</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 3: индивидуальный проект</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Живые занятия в группе из 4 человек</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Чат группы и разбор вашего проекта</li>
+          </ul>
+          <a class="btn" href="#signup" data-pay="full">Оплатить «Полный» <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+        <div class="plan reveal">
+          <h3>Агент и проект</h3>
+          <p class="for">Если с документами и таблицами уже всё в порядке и нужен именно ИИ-агент.</p>
+          <div class="price">15 000 ₽<small>за курс</small></div>
+          <ul>
+            <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Модуль 1: Офис + ИИ</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 2: окружение и ИИ-агент, MCP</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 3: индивидуальный проект</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Живые занятия в группе из 4 человек</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Чат группы и разбор вашего проекта</li>
+          </ul>
+          <a class="btn ghost" href="#signup" data-pay="agent">Оплатить «Агент и проект» <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <p class="pay-note reveal">Оплата проходит на платформе GetCourse, чек приходит на почту. Не знаете, какой тариф выбрать? <a href="#signup">Напишите мне</a>, подскажу.</p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="proof reveal">
+        <div>
+          <h2>Учит практик, а не теоретик</h2>
+          <p>Меня зовут Николай, я руковожу командой системных аналитиков и каждый день работаю с ИИ-агентами: документы, анализ, автоматизация и собственные проекты. Веду Instagram про ИИ <b>@pro100pro_ai</b>. На курсе показываю то, что работает у меня, а не пересказ чужих статей.</p>
+          <a class="btn ghost" href="#plans">Выбрать тариф <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+        <div class="mini-chat" aria-label="Пример задачи для ИИ-агента">
+          <div class="q">Собери из этих трёх файлов отчёт для руководителя и сделай 5 слайдов</div>
+          <div class="a">Готово: отчёт на 2 страницы + презентация
+Главное: выручка +12%, два риска по срокам
+Слайды — в папке «Отчёт_ноябрь»</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2 class="reveal">Частые вопросы</h2>
+      <p class="sub reveal">Не нашли ответ — напишите в Telegram.</p>
+      <div class="faq reveal">
+        <details><summary>Нужен ли опыт с нейросетями?</summary><p>Нет. Начинаем с того, что такое ИИ и как ставить ему задачу. Достаточно уверенно пользоваться компьютером.</p></details>
+        <details><summary>Нужен ли Microsoft Office?</summary><p>Нет. Если Office нет, работаем в бесплатных онлайн-аналогах — каждое задание покажем и для них.</p></details>
+        <details><summary>Какой компьютер нужен?</summary><p>Ноутбук или компьютер на Windows или macOS, стабильный интернет, микрофон. Телефона для занятий будет мало: нужно работать с файлами и показывать экран.</p></details>
+        <details><summary>Где проходят занятия?</summary><p>Онлайн-созвон по ссылке, ничего покупать не нужно. Каждый участник может показать свой экран, чтобы разобрать задачу.</p></details>
+        <details><summary>Чем отличаются тарифы?</summary><p>«Полный» включает все три модуля. «Агент и проект» — без первого модуля про офисные задачи, сразу к ИИ-агенту и проекту.</p></details>
+        <details><summary>Как проходит оплата?</summary><p>Кнопка оплаты ведёт на страницу оплаты GetCourse. Оплата 100% перед стартом, чек приходит на почту. После оплаты придут расписание, программа и ссылка на занятия.</p></details>
+        <details><summary>Когда старт?</summary><p>Сейчас собираем первые группы. Оставьте заявку внизу страницы — сообщу даты старта и подберу удобную группу.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="signup" class="alt">
+    <div class="wrap form-wrap">
+      <div class="reveal">
+        <h2>Остались вопросы? Оставьте заявку</h2>
+        <p class="sub">Расскажите пару слов о себе — отвечу в Telegram, подскажу тариф и даты старта.</p>
+        <ul class="perks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Первые группы — по цене запуска</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Помогу выбрать проект под ваши задачи</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Заявка ни к чему не обязывает</li>
+        </ul>
+      </div>
+      <form id="signup-form" class="reveal" novalidate>
+        <label for="plan">Какой тариф интересен
+          <select id="plan" name="plan">
+            <option value="Полный (20 000 ₽)">Полный — 20 000 ₽</option>
+            <option value="Агент и проект (15 000 ₽)">Агент и проект — 15 000 ₽</option>
+            <option value="Пока не знаю">Пока не знаю</option>
+          </select>
+        </label>
+        <label for="exp">Ваш опыт с ИИ
+          <select id="exp" name="exp">
+            <option value="Ещё не пробовал">Ещё не пробовал</option>
+            <option value="Пользуюсь чатом с нейросетью">Пользуюсь чатом с нейросетью</option>
+            <option value="Уже пробовал агентов">Уже пробовал агентов</option>
+          </select>
+        </label>
+        <label for="goal">Что хотите делать с помощью ИИ
+          <input id="goal" name="goal" type="text" placeholder="Например, отчёты, презентации, свой проект" autocomplete="off" aria-describedby="goal-err">
+        </label>
+        <p class="err" id="goal-err" role="alert"></p>
+        <button class="btn" type="submit">Написать в Telegram <span class="arr" aria-hidden="true">→</span></button>
+        <p class="hint">Откроется Telegram с готовым сообщением. Сайт не хранит введённые данные.</p>
+      </form>
+    </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>ИИ-агенты на практике</span>
-    <span><a href="business/">Для бизнеса</a> · <a href="school/">Обучение</a></span>
+    <span>Школа ИИ-агентов · @pro100pro_ai</span>
+    <span><a href="#plans">Тарифы</a> · <a href="https://t.me/ngafitulin">Telegram</a></span>
+    <!-- TODO: ссылки на оферту и политику обработки персональных данных -->
   </div>
 </footer>
 
 <script>
 (function(){
+  var TG_USERNAME = "ngafitulin";
+  /* Ссылки на оплату в GetCourse: вставьте ссылку на форму заказа каждого тарифа.
+     Пока ссылка пустая, кнопка открывает Telegram с сообщением о выбранном тарифе. */
+  var PAY_LINKS = {
+    full:  "",  /* «Полный», 20 000 ₽ */
+    agent: ""   /* «Агент и проект», 15 000 ₽ */
+  };
+  var PLAN_NAMES = { full: "«Полный» (20 000 ₽)", agent: "«Агент и проект» (15 000 ₽)" };
+  document.querySelectorAll('[data-pay]').forEach(function(a){
+    var k = a.getAttribute('data-pay');
+    if(PAY_LINKS[k]){ a.href = PAY_LINKS[k]; return; }
+    a.href = 'https://t.me/' + TG_USERNAME + '?text=' + encodeURIComponent('Здравствуйте! Хочу оплатить курс, тариф ' + PLAN_NAMES[k] + '.');
+    a.target = '_blank'; a.rel = 'noopener';
+  });
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
-    es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
-  }, {threshold:.12}) : null;
-  document.querySelectorAll('.reveal').forEach(function(el, i){
-    var p = el.parentElement;
-    if(p.classList.contains('paths') || p.classList.contains('chain'))
-      el.style.transitionDelay = [].indexOf.call(p.children, el) * 110 + 'ms';
-    if(io) io.observe(el); else el.classList.add('in');
+  document.querySelectorAll('.btn').forEach(function(b){
+    b.addEventListener('pointerdown', function(e){
+      if(reduce) return;
+      var r = b.getBoundingClientRect(), s = Math.max(r.width, r.height);
+      var sp = document.createElement('span');
+      sp.className = 'ripple';
+      sp.style.width = sp.style.height = s + 'px';
+      sp.style.left = (e.clientX - r.left - s/2) + 'px';
+      sp.style.top = (e.clientY - r.top - s/2) + 'px';
+      b.appendChild(sp);
+      setTimeout(function(){ sp.remove(); }, 650);
+    });
   });
 
-  /* Подсветка карточек за курсором */
-  document.querySelectorAll('.path').forEach(function(c){
+  document.querySelectorAll('.who .card').forEach(function(c){
     c.addEventListener('pointermove', function(e){
       var r = c.getBoundingClientRect();
       c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
@@ -261,31 +578,109 @@
     });
   });
 
-  /* Мини-анимации: ответ бота и прогресс по модулям, по кругу */
-  var biz = document.getElementById('viz-biz');
-  var rows = [].slice.call(document.querySelectorAll('#viz-school .bar-row'));
-  function fillRows(on){
-    rows.forEach(function(r){
-      var i = r.querySelector('i');
-      r.classList.toggle('on', on);
-      i.style.width = on ? i.style.getPropertyValue('--w') : '0';
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {threshold:.12}) : null;
+  document.querySelectorAll('.reveal').forEach(function(el){
+    var p = el.parentElement;
+    if(p.classList.contains('who') || p.classList.contains('fmt')){
+      var sibs = [].slice.call(p.children);
+      el.style.transitionDelay = sibs.indexOf(el) * 110 + 'ms';
+    }
+    if(io) io.observe(el); else el.classList.add('in');
+  });
+
+  /* Демо: агент выполняет задачу по шагам */
+  var check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  var fileIc = {
+    deck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4"/><path d="M8 20h8"/></svg>',
+    table: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M9 4v16"/></svg>',
+    skill: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>'
+  };
+  var tasks = [
+    { q: 'Сделай презентацию на 10 слайдов по файлу «Итоги квартала» для встречи с партнёрами',
+      steps: ['Читаю файл: 3 таблицы, 2 страницы текста', 'Выделяю главное: выручка, рост, планы', 'Строю графики по таблицам', 'Собираю 10 слайдов в едином стиле'],
+      res: ['deck', 'Итоги квартала.pptx', '10 слайдов · можно править'] },
+    { q: 'Вот выгрузка продаж за полгода. Сделай сводную по месяцам и менеджерам и покажи, кто просел',
+      steps: ['Читаю таблицу: 2 400 строк, 6 столбцов', 'Чищу дубли и пустые ячейки', 'Строю сводную и график по месяцам', 'Отмечаю, у кого продажи упали'],
+      res: ['table', 'Продажи_сводная.xlsx', 'Сводная + график · 2 менеджера просели'] },
+    { q: 'Запомни, как я делаю еженедельный отчёт для руководителя, чтобы потом — одной командой',
+      steps: ['Разбираю ваш прошлый отчёт: структура и тон', 'Записываю шаги: откуда данные, что считать', 'Упаковываю инструкцию в скилл', 'Проверяю на данных этой недели'],
+      res: ['skill', 'Скилл «Недельный отчёт»', 'Запуск одной командой'] }
+  ];
+  var qEl = document.getElementById('demo-q'), sEl = document.getElementById('demo-steps');
+  var chips = [].slice.call(document.querySelectorAll('.chip'));
+  var timers = [], auto = true, cur = 0;
+  function clearT(){ timers.forEach(clearTimeout); timers = []; }
+  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+  function run(i){
+    clearT(); cur = i;
+    chips.forEach(function(c, k){ c.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    var t = tasks[i];
+    qEl.textContent = t.q;
+    sEl.innerHTML = '';
+    var lines = t.steps.map(function(s){
+      var d = document.createElement('div');
+      d.className = 'stepline';
+      d.innerHTML = '<span class="st">' + check + '</span><span></span>';
+      d.lastChild.textContent = s;
+      sEl.appendChild(d);
+      return d;
     });
-  }
-  if(reduce){ biz.classList.add('play'); fillRows(true); return; }
-  function cycle(){
-    biz.classList.remove('play'); fillRows(false);
-    setTimeout(function(){ biz.classList.add('play'); }, 900);
-    rows.forEach(function(r, k){
-      setTimeout(function(){
-        var i = r.querySelector('i');
-        r.classList.add('on'); i.style.width = i.style.getPropertyValue('--w');
-      }, 700 + k * 450);
+    var r = document.createElement('div');
+    r.className = 'result';
+    r.innerHTML = '<span class="file">' + fileIc[t.res[0]] + '</span><span><b></b><span></span></span>';
+    r.querySelector('b').textContent = t.res[1];
+    r.querySelector('span span').textContent = t.res[2];
+    sEl.appendChild(r);
+    if(reduce){ lines.forEach(function(l){ l.classList.add('show','done'); }); r.classList.add('show'); return; }
+    var T = 500;
+    lines.forEach(function(l){
+      later(function(){ l.classList.add('show','run'); }, T);
+      T += 900;
+      later(function(){ l.classList.remove('run'); l.classList.add('done'); }, T);
+      T += 150;
     });
+    later(function(){ r.classList.add('show'); }, T + 100);
+    if(auto) later(function(){ run((cur + 1) % tasks.length); }, T + 4200);
   }
-  cycle();
-  setInterval(cycle, 7000);
+  chips.forEach(function(c){ c.addEventListener('click', function(){ auto = false; run(+c.getAttribute('data-task')); }); });
+  run(0);
+
+  /* Программа: аккордеон + прогресс */
+  var mods = [].slice.call(document.querySelectorAll('.mod'));
+  var fill = document.getElementById('track-fill'), txt = document.getElementById('track-txt');
+  function setTrack(n){ fill.style.width = Math.round(n / mods.length * 100) + '%'; txt.textContent = 'Модуль ' + n + ' из ' + mods.length; }
+  mods.forEach(function(m, i){
+    var h = m.querySelector('.mod-head');
+    h.addEventListener('click', function(){
+      var open = !m.classList.contains('open');
+      mods.forEach(function(x){ x.classList.remove('open'); x.querySelector('.mod-head').setAttribute('aria-expanded', 'false'); });
+      if(open){ m.classList.add('open'); h.setAttribute('aria-expanded', 'true'); setTrack(i + 1); }
+    });
+  });
+  setTrack(1);
+
+  /* Запись: проверка и переход в Telegram */
+  var form = document.getElementById('signup-form');
+  var goal = document.getElementById('goal'), err = document.getElementById('goal-err');
+  goal.addEventListener('input', function(){ err.textContent = ''; goal.removeAttribute('aria-invalid'); });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!goal.value.trim()){
+      err.textContent = 'Напишите хотя бы одну задачу — так я подскажу подходящий тариф и проект.';
+      goal.setAttribute('aria-invalid', 'true');
+      goal.focus();
+      return;
+    }
+    var text = 'Здравствуйте! Интересует курс по ИИ.\n' +
+      'Тариф: ' + form.plan.value + '\n' +
+      'Опыт с ИИ: ' + form.exp.value + '\n' +
+      'Что хочу делать с ИИ: ' + goal.value.trim();
+    window.open('https://t.me/' + TG_USERNAME + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  });
 })();
 </script>
-<script src="assets/fx.js" data-page="hub"></script>
+<script src="assets/fx.js" data-page="school"></script>
 </body>
 </html>
