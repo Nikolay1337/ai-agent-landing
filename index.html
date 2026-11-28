@@ -196,6 +196,34 @@
   .plan .btn{width:100%}
   .pay-note{color:var(--dim);font-size:14px;margin:18px 0 0;max-width:900px}
 
+  /* Потоки */
+  .streams{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .stream{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;transition:border-color .3s,transform .4s var(--ease)}
+  .stream:hover{border-color:var(--accent);transform:translateY(-3px)}
+  .stream.full{opacity:.6}
+  .stream h3{margin:0;font-size:19px}
+  .stream .when{color:var(--text);font-weight:650}
+  .stream .meta{color:var(--muted);font-size:15px;margin:0}
+  .seats{height:8px;border-radius:99px;background:var(--card2);overflow:hidden}
+  .seats i{display:block;height:100%;background:var(--accent);border-radius:99px}
+  .seats-txt{font-size:14px;color:var(--accent2)}
+  .stream.full .seats-txt{color:var(--dim)}
+  .stream .btn{margin-top:auto;min-height:44px}
+  .streams-empty{color:var(--muted)}
+
+  /* Окно подтверждения */
+  dialog.gate{border:1px solid var(--line2);border-radius:20px;background:var(--card2);color:var(--text);padding:24px;max-width:460px;width:calc(100% - 32px)}
+  dialog.gate::backdrop{background:rgba(5,8,10,.7);backdrop-filter:blur(4px)}
+  dialog.gate h3{margin:0 0 6px;font-size:22px}
+  dialog.gate form{display:grid;grid-template-columns:minmax(0,1fr)}
+  dialog.gate select{width:100%;min-width:0}
+  dialog.gate form{background:none;border:0;padding:0;gap:14px}
+  .check{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:15px;color:var(--muted)}
+  .check input{min-height:0;width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:none}
+  .gate-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .gate-actions .btn{flex:1}
+  .btn[disabled]{opacity:.45;pointer-events:none}
+
   /* FAQ */
   .faq{display:grid;gap:10px;max-width:820px}
   .faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:0 18px;transition:border-color .3s}
@@ -213,7 +241,7 @@
   .reveal.in{opacity:1;transform:none}
 
   @media (max-width:880px){
-    .hero,.form-wrap,.prog-wrap,.proof,.plans{grid-template-columns:1fr}
+    .hero,.form-wrap,.prog-wrap,.proof,.plans,.streams{grid-template-columns:1fr}
     .plans,.faq{margin-left:auto;margin-right:auto}
     .who{grid-template-columns:1fr}
     .fmt{grid-template-columns:1fr 1fr}
@@ -273,26 +301,22 @@
       <a href="#program">Программа</a>
       <a href="#format">Формат</a>
       <a href="#plans">Тарифы</a>
+      <a href="#streams">Потоки</a>
       <a href="#faq">Вопросы</a>
     </nav>
-    <a class="btn ghost cta-glow" href="#plans"><span class="long">Выбрать тариф</span><span class="short">Тарифы</span></a>
+    <a class="btn ghost cta-glow" href="#streams"><span class="long">Выбрать поток</span><span class="short">Потоки</span></a>
   </div>
 </header>
 
 <main id="top">
   <div class="wrap hero">
     <div class="reveal">
-      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Живой онлайн-курс · набираем первые группы</span>
-      <h1>Научитесь работать с ИИ: от документов до <span class="hl">своего ИИ-агента</span></h1>
-      <p class="lead">Документы, таблицы и презентации с ИИ, настройка ИИ-агента и подключение сервисов через MCP, а в финале — ваш собственный проект. Вживую, в группе из 4 человек, без программирования.</p>
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Онлайн-курс · для школьников от 14 лет и взрослых</span>
+      <h1>Научитесь работать с <span class="hl">ИИ</span> — от первых задач до своего проекта</h1>
+      <p class="lead">Живые занятия в небольшой группе. Без программирования и с нуля.</p>
       <div class="cta-row">
-        <a class="btn" href="#plans">Выбрать тариф <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn ghost" href="#program">Смотреть программу</a>
-      </div>
-      <div class="facts">
-        <div><b>4 человека</b>в группе</div>
-        <div><b>3 раза</b>в неделю, 19:00 МСК</div>
-        <div><b>Свой проект</b>у каждого</div>
+        <a class="btn" href="#streams">Выбрать поток <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#program">Программа</a>
       </div>
     </div>
 
@@ -316,7 +340,7 @@
   <section class="alt">
     <div class="wrap">
       <h2 class="reveal">Кому подойдёт</h2>
-      <p class="sub reveal">Опыт с нейросетями не нужен. Достаточно уверенно пользоваться компьютером и хотеть, чтобы рутину делал ИИ.</p>
+      <p class="sub reveal">С нуля, опыт с нейросетями не нужен. Принимаем участников от 14 лет.</p>
       <div class="who">
         <div class="card reveal">
           <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-6h6v6"/></svg></div>
@@ -330,8 +354,8 @@
         </div>
         <div class="card reveal">
           <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M5.6 5.6l2.1 2.1"/><path d="M3 12h3"/><circle cx="12" cy="13" r="5"/><path d="M12 11v2l1.5 1.5"/></svg></div>
-          <strong>Тем, кто только начинает</strong>
-          <span>Разберётесь, что такое ИИ, модель и агент, и начнёте пользоваться им в работе с первого занятия.</span>
+          <strong>Школьникам и студентам</strong>
+          <span>Школьникам от 14 лет и студентам: ИИ для учёбы, проектов и первого портфолио.</span>
         </div>
       </div>
     </div>
@@ -414,8 +438,8 @@
       <h2 class="reveal">Формат</h2>
       <p class="sub reveal">Не записи, а живые занятия: преподаватель видит экран каждого и помогает сразу.</p>
       <ul class="fmt">
-        <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3V9z"/></svg><b>Живые созвоны</b><span>3 раза в неделю в 19:00 по Москве, по 45 минут. Демонстрация экрана у каждого участника.</span></li>
-        <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M15 20a4.5 4.5 0 0 1 6-4.2"/></svg><b>4 человека в группе</b><span>Каждого услышат, ни один вопрос не потеряется.</span></li>
+        <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3V9z"/></svg><b>Живые созвоны</b><span>Онлайн по видеосвязи. Каждый участник может показать свой экран.</span></li>
+        <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M15 20a4.5 4.5 0 0 1 6-4.2"/></svg><b>Небольшая группа</b><span>Каждого услышат, ни один вопрос не потеряется.</span></li>
         <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><b>Чат группы</b><span>В Telegram: вопросы между занятиями, примеры, обмен опытом.</span></li>
         <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4"/><path d="M8 20h8"/></svg><b>Без лишних покупок</b><span>Нет Microsoft Office? Покажем бесплатные онлайн-аналоги.</span></li>
       </ul>
@@ -425,7 +449,7 @@
   <section id="plans">
     <div class="wrap">
       <h2 class="reveal">Тарифы</h2>
-      <p class="sub reveal">Цена первых групп. Оплата 100% перед стартом, после оплаты на почту придут расписание, программа и ссылка на занятия.</p>
+      <p class="sub reveal">Цена первых групп. Оплата 100% перед стартом. После оплаты придут расписание, программа и ссылка на занятия. Участие — с 14 лет.</p>
       <div class="plans">
         <div class="plan top reveal">
           <span class="plan-badge">Рекомендуем</span>
@@ -436,7 +460,7 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 1: Офис + ИИ</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 2: окружение и ИИ-агент, MCP</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 3: индивидуальный проект</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Живые занятия в группе из 4 человек</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Группа до 4 человек, 3 занятия в неделю по 45 минут, 19:00 МСК</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Чат группы и разбор вашего проекта</li>
           </ul>
           <a class="btn" href="#signup" data-pay="full">Оплатить «Полный» <span class="arr" aria-hidden="true">→</span></a>
@@ -449,22 +473,30 @@
             <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Модуль 1: Офис + ИИ</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 2: окружение и ИИ-агент, MCP</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 3: индивидуальный проект</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Живые занятия в группе из 4 человек</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Группа до 4 человек, 3 занятия в неделю по 45 минут, 19:00 МСК</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Чат группы и разбор вашего проекта</li>
           </ul>
           <a class="btn ghost" href="#signup" data-pay="agent">Оплатить «Агент и проект» <span class="arr" aria-hidden="true">→</span></a>
         </div>
       </div>
-      <p class="pay-note reveal">Оплата проходит на платформе GetCourse, чек приходит на почту. Не знаете, какой тариф выбрать? <a href="#signup">Напишите мне</a>, подскажу.</p>
+      <p class="pay-note reveal">Оплата картой или СБП через Robokassa, чек приходит на почту. Оплачивая, вы принимаете <a href="oferta/">оферту</a>. Не знаете, какой тариф выбрать? <a href="#signup">Напишите мне</a>, подскажу.</p>
     </div>
   </section>
 
-  <section class="alt">
+  <section id="streams" class="alt">
+    <div class="wrap">
+      <h2 class="reveal">Потоки и свободные места</h2>
+      <p class="sub reveal">Выберите группу с удобным расписанием. Места обновляются по мере записи.</p>
+      <div class="streams" id="streams-list"><p class="streams-empty">Загружаем расписание…</p></div>
+    </div>
+  </section>
+
+  <section>
     <div class="wrap">
       <div class="proof reveal">
         <div>
           <h2>Учит практик, а не теоретик</h2>
-          <p>Меня зовут Николай, я руковожу командой системных аналитиков и каждый день работаю с ИИ-агентами: документы, анализ, автоматизация и собственные проекты. Веду Instagram про ИИ <b>@pro100pro_ai</b>. На курсе показываю то, что работает у меня, а не пересказ чужих статей.</p>
+          <p>Меня зовут Николай, я руковожу командой системных аналитиков и каждый день работаю с ИИ-агентами: документы, анализ, автоматизация и собственные проекты. На курсе показываю то, что работает у меня, а не пересказ чужих статей.</p>
           <a class="btn ghost" href="#plans">Выбрать тариф <span class="arr" aria-hidden="true">→</span></a>
         </div>
         <div class="mini-chat" aria-label="Пример задачи для ИИ-агента">
@@ -482,13 +514,14 @@
       <h2 class="reveal">Частые вопросы</h2>
       <p class="sub reveal">Не нашли ответ — напишите в Telegram.</p>
       <div class="faq reveal">
+        <details><summary>С какого возраста можно?</summary><p>С 14 лет включительно. Если участнику нет 18, оплачивает родитель или сам участник с согласия родителя.</p></details>
         <details><summary>Нужен ли опыт с нейросетями?</summary><p>Нет. Начинаем с того, что такое ИИ и как ставить ему задачу. Достаточно уверенно пользоваться компьютером.</p></details>
         <details><summary>Нужен ли Microsoft Office?</summary><p>Нет. Если Office нет, работаем в бесплатных онлайн-аналогах — каждое задание покажем и для них.</p></details>
         <details><summary>Какой компьютер нужен?</summary><p>Ноутбук или компьютер на Windows или macOS, стабильный интернет, микрофон. Телефона для занятий будет мало: нужно работать с файлами и показывать экран.</p></details>
         <details><summary>Где проходят занятия?</summary><p>Онлайн-созвон по ссылке, ничего покупать не нужно. Каждый участник может показать свой экран, чтобы разобрать задачу.</p></details>
         <details><summary>Чем отличаются тарифы?</summary><p>«Полный» включает все три модуля. «Агент и проект» — без первого модуля про офисные задачи, сразу к ИИ-агенту и проекту.</p></details>
-        <details><summary>Как проходит оплата?</summary><p>Кнопка оплаты ведёт на страницу оплаты GetCourse. Оплата 100% перед стартом, чек приходит на почту. После оплаты придут расписание, программа и ссылка на занятия.</p></details>
-        <details><summary>Когда старт?</summary><p>Сейчас собираем первые группы. Оставьте заявку внизу страницы — сообщу даты старта и подберу удобную группу.</p></details>
+        <details><summary>Как проходит оплата и можно ли вернуть деньги?</summary><p>Оплата 100% перед стартом картой или СБП, чек приходит на почту. До первого занятия возвращаем всю сумму, после начала — за непроведённые занятия. Подробно — в <a href="oferta/">оферте</a>.</p></details>
+        <details><summary>Когда старт?</summary><p>Даты и свободные места — в разделе <a href="#streams">«Потоки»</a>. Если удобного нет, оставьте заявку — подберём.</p></details>
       </div>
     </div>
   </section>
@@ -523,6 +556,8 @@
           <input id="goal" name="goal" type="text" placeholder="Например, отчёты, презентации, свой проект" autocomplete="off" aria-describedby="goal-err">
         </label>
         <p class="err" id="goal-err" role="alert"></p>
+        <label class="check"><input type="checkbox" id="age14"> Участнику исполнилось 14 лет</label>
+        <p class="err" id="age-err" role="alert"></p>
         <button class="btn" type="submit">Написать в Telegram <span class="arr" aria-hidden="true">→</span></button>
         <p class="hint">Откроется Telegram с готовым сообщением. Сайт не хранит введённые данные.</p>
       </form>
@@ -530,30 +565,117 @@
   </section>
 </main>
 
+<dialog class="gate" id="gate" aria-labelledby="gate-title">
+  <form method="dialog" id="gate-form" novalidate>
+    <div>
+      <h3 id="gate-title">Запись на курс</h3>
+      <p class="hint">Выберите тариф и группу. Участие — с 14 лет.</p>
+    </div>
+    <label for="g-plan">Тариф
+      <select id="g-plan">
+        <option value="full">Полный — 20 000 ₽</option>
+        <option value="agent">Агент и проект — 15 000 ₽</option>
+      </select>
+    </label>
+    <label for="g-stream">Группа
+      <select id="g-stream"></select>
+    </label>
+    <label class="check"><input type="checkbox" id="g-age"> Участнику исполнилось 14 лет. Если ему нет 18 — оплачивает родитель или участник с согласия родителя.</label>
+    <label class="check"><input type="checkbox" id="g-offer"> Я ознакомился и согласен с <a href="oferta/" target="_blank" rel="noopener">публичной офертой</a></label>
+    <div class="gate-actions">
+      <button class="btn ghost" type="button" id="g-cancel">Отмена</button>
+      <a class="btn" id="g-go" href="#" target="_blank" rel="noopener" disabled>Продолжить <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </form>
+</dialog>
+
 <footer>
   <div class="wrap">
-    <span>Школа ИИ-агентов · @pro100pro_ai</span>
-    <span><a href="#plans">Тарифы</a> · <a href="https://t.me/ngafitulin">Telegram</a></span>
-    <!-- TODO: ссылки на оферту и политику обработки персональных данных -->
+    <span>Школа ИИ-агентов · участники от 14 лет</span>
+    <span><a href="oferta/">Публичная оферта</a> · <a href="https://t.me/ngafitulin">Telegram</a></span>
+    <!-- TODO: страница политики обработки персональных данных -->
   </div>
 </footer>
 
 <script>
 (function(){
   var TG_USERNAME = "ngafitulin";
-  /* Ссылки на оплату в GetCourse: вставьте ссылку на форму заказа каждого тарифа.
-     Пока ссылка пустая, кнопка открывает Telegram с сообщением о выбранном тарифе. */
+  /* Ссылки на оплату Robokassa для каждого тарифа (вставить после активации магазина).
+     Пока ссылка пустая, кнопка открывает Telegram с сообщением о тарифе и группе. */
   var PAY_LINKS = {
     full:  "",  /* «Полный», 20 000 ₽ */
     agent: ""   /* «Агент и проект», 15 000 ₽ */
   };
+  /* Откуда брать потоки: файл streams.json рядом с сайтом
+     (позже сюда можно подставить ссылку на опубликованную таблицу или API бота). */
+  var STREAMS_URL = "streams.json";
   var PLAN_NAMES = { full: "«Полный» (20 000 ₽)", agent: "«Агент и проект» (15 000 ₽)" };
+  var MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  function fmtDate(d){ if(!d) return null; var p = d.split('-'); return (+p[2]) + ' ' + MONTHS[+p[1]-1]; }
+  function seatsWord(n){ var m10=n%10, m100=n%100; return (m10===1&&m100!==11)?'место':(m10>=2&&m10<=4&&(m100<12||m100>14))?'места':'мест'; }
+  var STREAMS = [];
+  var list = document.getElementById('streams-list');
+  function esc(t){ var d=document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; }
+  function renderStreams(){
+    if(!STREAMS.length){ list.innerHTML = '<p class="streams-empty">Набор в группы скоро откроется. Оставьте заявку внизу страницы — сообщу первым.</p>'; return; }
+    list.innerHTML = STREAMS.map(function(st){
+      var left = Math.max(0, st.capacity - st.booked), pct = Math.round(st.booked / st.capacity * 100);
+      var when = fmtDate(st.start) ? 'Старт ' + fmtDate(st.start) : 'Дата старта уточняется';
+      var agent = fmtDate(st.agent_start) ? '<p class="meta">«Агент и проект»: с ' + esc(fmtDate(st.agent_start)) + '</p>' : '';
+      return '<div class="stream' + (left ? '' : ' full') + '">' +
+        '<h3>' + esc(st.title) + '</h3>' +
+        '<div class="when">' + esc(when) + '</div>' +
+        '<p class="meta">' + esc(st.days) + ' · ' + esc(st.time) + '</p>' + agent +
+        '<div class="seats" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="seats-txt">' + (left ? 'Свободно ' + left + ' ' + seatsWord(left) + ' из ' + st.capacity : 'Мест нет') + '</div>' +
+        '<button class="btn ghost" type="button" data-stream="' + esc(st.id) + '"' + (left ? '' : ' disabled') + '>Записаться</button>' +
+      '</div>';
+    }).join('');
+    list.querySelectorAll('[data-stream]').forEach(function(b){
+      b.addEventListener('click', function(){ openGate(null, b.getAttribute('data-stream')); });
+    });
+  }
+  fetch(STREAMS_URL, {cache: 'no-store'}).then(function(r){ return r.json(); }).then(function(d){
+    STREAMS = (d.streams || []).map(function(x){ x.capacity = +x.capacity || 4; x.booked = +x.booked || 0; return x; });
+    renderStreams();
+  }).catch(function(){ STREAMS = []; renderStreams(); });
+
+  /* Окно записи: тариф + группа + подтверждение 14+ и оферты */
+  var gate = document.getElementById('gate'), gPlan = document.getElementById('g-plan'), gStream = document.getElementById('g-stream');
+  var gAge = document.getElementById('g-age'), gOffer = document.getElementById('g-offer'), gGo = document.getElementById('g-go');
+  function fillStreams(pref){
+    var plan = gPlan.value;
+    var ok = STREAMS.filter(function(st){ return st.booked < st.capacity && (!st.tariffs || st.tariffs.indexOf(plan) > -1); });
+    gStream.innerHTML = ok.map(function(st){
+      var left = st.capacity - st.booked;
+      return '<option value="' + esc(st.id) + '">' + esc(st.title) + ' — ' + esc(fmtDate(st.start) || 'дата уточняется') + ' · мест: ' + left + '</option>';
+    }).join('') + '<option value="">Подберите мне группу</option>';
+    if(pref) gStream.value = pref;
+  }
+  function updateGo(){
+    var ready = gAge.checked && gOffer.checked, plan = gPlan.value;
+    var st = STREAMS.filter(function(x){ return x.id === gStream.value; })[0];
+    var stTxt = st ? st.title + ' (' + (fmtDate(st.start) || 'дата уточняется') + ')' : 'подберите группу';
+    if(PAY_LINKS[plan]){ gGo.href = PAY_LINKS[plan]; gGo.firstChild.nodeValue = 'Перейти к оплате '; }
+    else {
+      gGo.href = 'https://t.me/' + TG_USERNAME + '?text=' + encodeURIComponent('Здравствуйте! Хочу на курс.\nТариф: ' + PLAN_NAMES[plan] + '\nГруппа: ' + stTxt + '\nУчастнику есть 14 лет, с офертой ознакомлен(а).');
+      gGo.firstChild.nodeValue = 'Записаться ';
+    }
+    if(ready) gGo.removeAttribute('disabled'); else gGo.setAttribute('disabled', '');
+  }
+  function openGate(plan, stream){
+    if(plan) gPlan.value = plan;
+    fillStreams(stream); updateGo();
+    if(gate.showModal) gate.showModal(); else gate.setAttribute('open', '');
+  }
+  [gPlan].forEach(function(el){ el.addEventListener('change', function(){ fillStreams(); updateGo(); }); });
+  [gStream, gAge, gOffer].forEach(function(el){ el.addEventListener('change', updateGo); });
+  document.getElementById('g-cancel').addEventListener('click', function(){ gate.close ? gate.close() : gate.removeAttribute('open'); });
+  gGo.addEventListener('click', function(e){ if(gGo.hasAttribute('disabled')){ e.preventDefault(); return; } setTimeout(function(){ gate.close && gate.close(); }, 100); });
   document.querySelectorAll('[data-pay]').forEach(function(a){
-    var k = a.getAttribute('data-pay');
-    if(PAY_LINKS[k]){ a.href = PAY_LINKS[k]; return; }
-    a.href = 'https://t.me/' + TG_USERNAME + '?text=' + encodeURIComponent('Здравствуйте! Хочу оплатить курс, тариф ' + PLAN_NAMES[k] + '.');
-    a.target = '_blank'; a.rel = 'noopener';
+    a.addEventListener('click', function(e){ e.preventDefault(); openGate(a.getAttribute('data-pay')); });
   });
+
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   document.querySelectorAll('.btn').forEach(function(b){
@@ -673,10 +795,17 @@
       goal.focus();
       return;
     }
+    var ageErr = document.getElementById('age-err');
+    if(!document.getElementById('age14').checked){
+      ageErr.textContent = 'Курс для участников от 14 лет — подтвердите, пожалуйста.';
+      return;
+    }
+    ageErr.textContent = '';
     var text = 'Здравствуйте! Интересует курс по ИИ.\n' +
       'Тариф: ' + form.plan.value + '\n' +
       'Опыт с ИИ: ' + form.exp.value + '\n' +
-      'Что хочу делать с ИИ: ' + goal.value.trim();
+      'Что хочу делать с ИИ: ' + goal.value.trim() + '\n' +
+      'Участнику есть 14 лет.';
     window.open('https://t.me/' + TG_USERNAME + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
   });
 })();

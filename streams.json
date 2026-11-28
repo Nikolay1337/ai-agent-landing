@@ -1,0 +1,8 @@
+{
+  "_comment": "Потоки на сайте. booked — сколько мест уже занято (оплатили). start / agent_start — даты в формате ГГГГ-ММ-ДД или null, если дата ещё не известна. tariffs: full = «Полный», agent = «Агент и проект».",
+  "streams": [
+    { "id": "pilot-1", "title": "Пилотная группа 1", "start": null, "agent_start": null, "days": "Пн, Ср, Пт", "time": "19:00 МСК", "tariffs": ["full", "agent"], "capacity": 4, "booked": 0 },
+    { "id": "pilot-2", "title": "Пилотная группа 2", "start": null, "agent_start": null, "days": "Пн, Ср, Пт", "time": "19:00 МСК", "tariffs": ["full", "agent"], "capacity": 4, "booked": 0 },
+    { "id": "pilot-3", "title": "Пилотная группа 3", "start": null, "agent_start": null, "days": "Вт, Чт, Сб", "time": "19:00 МСК", "tariffs": ["full", "agent"], "capacity": 4, "booked": 0 }
+  ]
+}
