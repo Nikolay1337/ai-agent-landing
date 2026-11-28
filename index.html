@@ -194,6 +194,7 @@
   .plan li.no{color:var(--dim)}
   .plan li.no svg{color:var(--dim)}
   .plan .btn{width:100%}
+  .plan .btn + .btn{margin-top:-4px}
   .pay-note{color:var(--dim);font-size:14px;margin:18px 0 0;max-width:900px}
 
   /* Потоки */
@@ -304,7 +305,7 @@
       <a href="#streams">Потоки</a>
       <a href="#faq">Вопросы</a>
     </nav>
-    <a class="btn ghost cta-glow" href="#streams"><span class="long">Выбрать поток</span><span class="short">Потоки</span></a>
+    <a class="btn ghost cta-glow" href="#plans"><span class="long">Оформить заказ</span><span class="short">Заказ</span></a>
   </div>
 </header>
 
@@ -315,8 +316,8 @@
       <h1>Научитесь работать с <span class="hl">ИИ</span> — от первых задач до своего проекта</h1>
       <p class="lead">Живые занятия в небольшой группе. Без программирования и с нуля.</p>
       <div class="cta-row">
-        <a class="btn" href="#streams">Выбрать поток <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn ghost" href="#program">Программа</a>
+        <a class="btn" href="#plans">Оформить заказ <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="https://t.me/ngafitulin?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A3%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%BA%D1%83%D1%80%D1%81%D1%83%20%D0%BF%D0%BE%20%D0%98%D0%98." target="_blank" rel="noopener" data-ask>Есть вопрос</a>
       </div>
     </div>
 
@@ -463,7 +464,8 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Группа до 4 человек, 3 занятия в неделю по 45 минут, 19:00 МСК</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Чат группы и разбор вашего проекта</li>
           </ul>
-          <a class="btn" href="#signup" data-pay="full">Оплатить «Полный» <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn" href="#plans" data-pay="full">Оформить заказ <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="https://t.me/ngafitulin" target="_blank" rel="noopener" data-ask="full">Есть вопрос</a>
         </div>
         <div class="plan reveal">
           <h3>Агент и проект</h3>
@@ -476,10 +478,11 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Группа до 4 человек, 3 занятия в неделю по 45 минут, 19:00 МСК</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Чат группы и разбор вашего проекта</li>
           </ul>
-          <a class="btn ghost" href="#signup" data-pay="agent">Оплатить «Агент и проект» <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn" href="#plans" data-pay="agent">Оформить заказ <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="https://t.me/ngafitulin" target="_blank" rel="noopener" data-ask="agent">Есть вопрос</a>
         </div>
       </div>
-      <p class="pay-note reveal">Оплата картой или СБП через Robokassa, чек приходит на почту. Оплачивая, вы принимаете <a href="oferta/">оферту</a>. Не знаете, какой тариф выбрать? <a href="#signup">Напишите мне</a>, подскажу.</p>
+      <p class="pay-note reveal">Оплата картой или СБП через Robokassa, чек приходит на почту. Оплачивая, вы принимаете <a href="oferta/">оферту</a>. Не знаете, какой тариф выбрать? Нажмите «Есть вопрос» — подскажу в Telegram.</p>
     </div>
   </section>
 
@@ -526,41 +529,14 @@
     </div>
   </section>
 
-  <section id="signup" class="alt">
-    <div class="wrap form-wrap">
-      <div class="reveal">
-        <h2>Остались вопросы? Оставьте заявку</h2>
-        <p class="sub">Расскажите пару слов о себе — отвечу в Telegram, подскажу тариф и даты старта.</p>
-        <ul class="perks">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Первые группы — по цене запуска</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Помогу выбрать проект под ваши задачи</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Заявка ни к чему не обязывает</li>
-        </ul>
+  <section id="ask" class="alt">
+    <div class="wrap" style="text-align:center">
+      <h2 class="reveal">Остались вопросы?</h2>
+      <p class="sub reveal" style="margin-left:auto;margin-right:auto">Напишите мне в Telegram — помогу выбрать тариф и группу.</p>
+      <div class="cta-row reveal" style="justify-content:center">
+        <a class="btn ghost" href="https://t.me/ngafitulin?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A3%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%BA%D1%83%D1%80%D1%81%D1%83%20%D0%BF%D0%BE%20%D0%98%D0%98." target="_blank" rel="noopener" data-ask>Есть вопрос</a>
+        <a class="btn" href="#plans">Оформить заказ <span class="arr" aria-hidden="true">→</span></a>
       </div>
-      <form id="signup-form" class="reveal" novalidate>
-        <label for="plan">Какой тариф интересен
-          <select id="plan" name="plan">
-            <option value="Полный (20 000 ₽)">Полный — 20 000 ₽</option>
-            <option value="Агент и проект (15 000 ₽)">Агент и проект — 15 000 ₽</option>
-            <option value="Пока не знаю">Пока не знаю</option>
-          </select>
-        </label>
-        <label for="exp">Ваш опыт с ИИ
-          <select id="exp" name="exp">
-            <option value="Ещё не пробовал">Ещё не пробовал</option>
-            <option value="Пользуюсь чатом с нейросетью">Пользуюсь чатом с нейросетью</option>
-            <option value="Уже пробовал агентов">Уже пробовал агентов</option>
-          </select>
-        </label>
-        <label for="goal">Что хотите делать с помощью ИИ
-          <input id="goal" name="goal" type="text" placeholder="Например, отчёты, презентации, свой проект" autocomplete="off" aria-describedby="goal-err">
-        </label>
-        <p class="err" id="goal-err" role="alert"></p>
-        <label class="check"><input type="checkbox" id="age14"> Участнику исполнилось 14 лет</label>
-        <p class="err" id="age-err" role="alert"></p>
-        <button class="btn" type="submit">Написать в Telegram <span class="arr" aria-hidden="true">→</span></button>
-        <p class="hint">Откроется Telegram с готовым сообщением. Сайт не хранит введённые данные.</p>
-      </form>
     </div>
   </section>
 </main>
@@ -568,8 +544,8 @@
 <dialog class="gate" id="gate" aria-labelledby="gate-title">
   <form method="dialog" id="gate-form" novalidate>
     <div>
-      <h3 id="gate-title">Запись на курс</h3>
-      <p class="hint">Выберите тариф и группу. Участие — с 14 лет.</p>
+      <h3 id="gate-title">Оформление заказа</h3>
+      <p class="hint">Отметьте пункты ниже — и переходите к оплате. Группу подберём после оплаты.</p>
     </div>
     <label for="g-plan">Тариф
       <select id="g-plan">
@@ -577,14 +553,12 @@
         <option value="agent">Агент и проект — 15 000 ₽</option>
       </select>
     </label>
-    <label for="g-stream">Группа
-      <select id="g-stream"></select>
-    </label>
-    <label class="check"><input type="checkbox" id="g-age"> Участнику исполнилось 14 лет. Если ему нет 18 — оплачивает родитель или участник с согласия родителя.</label>
-    <label class="check"><input type="checkbox" id="g-offer"> Я ознакомился и согласен с <a href="oferta/" target="_blank" rel="noopener">публичной офертой</a></label>
+    <label class="check"><input type="checkbox" id="g-age"> <span>Участнику исполнилось 14 лет. Если ему нет 18 — оплачивает родитель или участник с согласия родителя.</span></label>
+    <label class="check"><input type="checkbox" id="g-offer"> <span>Я ознакомился и согласен с <a href="oferta/" target="_blank" rel="noopener">публичной офертой</a></span></label>
+    <label class="check"><input type="checkbox" id="g-pd"> <span>Даю <a href="soglasie/" target="_blank" rel="noopener">согласие на обработку персональных данных</a> в соответствии с <a href="politika/" target="_blank" rel="noopener">политикой</a></span></label>
     <div class="gate-actions">
       <button class="btn ghost" type="button" id="g-cancel">Отмена</button>
-      <a class="btn" id="g-go" href="#" target="_blank" rel="noopener" disabled>Продолжить <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn" id="g-go" href="#" target="_blank" rel="noopener" disabled>Перейти к оплате <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </form>
 </dialog>
@@ -592,8 +566,7 @@
 <footer>
   <div class="wrap">
     <span>Школа ИИ-агентов · участники от 14 лет</span>
-    <span><a href="oferta/">Публичная оферта</a> · <a href="https://t.me/ngafitulin">Telegram</a></span>
-    <!-- TODO: страница политики обработки персональных данных -->
+    <span><a href="oferta/">Оферта</a> · <a href="politika/">Политика ПДн</a> · <a href="soglasie/">Согласие на обработку ПДн</a> · <a href="https://t.me/ngafitulin">Telegram</a></span>
   </div>
 </footer>
 
@@ -628,11 +601,11 @@
         '<p class="meta">' + esc(st.days) + ' · ' + esc(st.time) + '</p>' + agent +
         '<div class="seats" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' +
         '<div class="seats-txt">' + (left ? 'Свободно ' + left + ' ' + seatsWord(left) + ' из ' + st.capacity : 'Мест нет') + '</div>' +
-        '<button class="btn ghost" type="button" data-stream="' + esc(st.id) + '"' + (left ? '' : ' disabled') + '>Записаться</button>' +
+        '<button class="btn ghost" type="button" data-stream="' + esc(st.id) + '"' + (left ? '' : ' disabled') + '>Оформить заказ</button>' +
       '</div>';
     }).join('');
     list.querySelectorAll('[data-stream]').forEach(function(b){
-      b.addEventListener('click', function(){ openGate(null, b.getAttribute('data-stream')); });
+      b.addEventListener('click', function(){ openGate(null); });
     });
   }
   fetch(STREAMS_URL, {cache: 'no-store'}).then(function(r){ return r.json(); }).then(function(d){
@@ -640,36 +613,34 @@
     renderStreams();
   }).catch(function(){ STREAMS = []; renderStreams(); });
 
-  /* Окно записи: тариф + группа + подтверждение 14+ и оферты */
-  var gate = document.getElementById('gate'), gPlan = document.getElementById('g-plan'), gStream = document.getElementById('g-stream');
-  var gAge = document.getElementById('g-age'), gOffer = document.getElementById('g-offer'), gGo = document.getElementById('g-go');
-  function fillStreams(pref){
-    var plan = gPlan.value;
-    var ok = STREAMS.filter(function(st){ return st.booked < st.capacity && (!st.tariffs || st.tariffs.indexOf(plan) > -1); });
-    gStream.innerHTML = ok.map(function(st){
-      var left = st.capacity - st.booked;
-      return '<option value="' + esc(st.id) + '">' + esc(st.title) + ' — ' + esc(fmtDate(st.start) || 'дата уточняется') + ' · мест: ' + left + '</option>';
-    }).join('') + '<option value="">Подберите мне группу</option>';
-    if(pref) gStream.value = pref;
-  }
+  /* «Есть вопрос» → Telegram; на карточке тарифа — с названием тарифа */
+  document.querySelectorAll('[data-ask]').forEach(function(a){
+    var k = a.getAttribute('data-ask');
+    if(k) a.href = 'https://t.me/' + TG_USERNAME + '?text=' + encodeURIComponent('Здравствуйте! У меня вопрос по тарифу ' + PLAN_NAMES[k] + '.');
+  });
+
+  /* «Оформить заказ» → подтверждения (14+, оферта, согласие на ПДн) → Robokassa */
+  var gate = document.getElementById('gate'), gPlan = document.getElementById('g-plan');
+  var checks = ['g-age','g-offer','g-pd'].map(function(id){ return document.getElementById(id); });
+  var gGo = document.getElementById('g-go');
   function updateGo(){
-    var ready = gAge.checked && gOffer.checked, plan = gPlan.value;
-    var st = STREAMS.filter(function(x){ return x.id === gStream.value; })[0];
-    var stTxt = st ? st.title + ' (' + (fmtDate(st.start) || 'дата уточняется') + ')' : 'подберите группу';
+    var ready = checks.every(function(c){ return c.checked; }), plan = gPlan.value;
     if(PAY_LINKS[plan]){ gGo.href = PAY_LINKS[plan]; gGo.firstChild.nodeValue = 'Перейти к оплате '; }
     else {
-      gGo.href = 'https://t.me/' + TG_USERNAME + '?text=' + encodeURIComponent('Здравствуйте! Хочу на курс.\nТариф: ' + PLAN_NAMES[plan] + '\nГруппа: ' + stTxt + '\nУчастнику есть 14 лет, с офертой ознакомлен(а).');
-      gGo.firstChild.nodeValue = 'Записаться ';
+      /* пока Robokassa не активирована — заказ уходит в Telegram */
+      gGo.href = 'https://t.me/' + TG_USERNAME + '?text=' + encodeURIComponent('Здравствуйте! Хочу оформить заказ.\nТариф: ' + PLAN_NAMES[plan] + '\nУчастнику есть 14 лет, с офертой ознакомлен(а), согласие на обработку ПДн даю.');
+      gGo.firstChild.nodeValue = 'Оформить заказ ';
     }
     if(ready) gGo.removeAttribute('disabled'); else gGo.setAttribute('disabled', '');
   }
-  function openGate(plan, stream){
+  function openGate(plan){
     if(plan) gPlan.value = plan;
-    fillStreams(stream); updateGo();
+    checks.forEach(function(c){ c.checked = false; });
+    updateGo();
     if(gate.showModal) gate.showModal(); else gate.setAttribute('open', '');
   }
-  [gPlan].forEach(function(el){ el.addEventListener('change', function(){ fillStreams(); updateGo(); }); });
-  [gStream, gAge, gOffer].forEach(function(el){ el.addEventListener('change', updateGo); });
+  gPlan.addEventListener('change', updateGo);
+  checks.forEach(function(c){ c.addEventListener('change', updateGo); });
   document.getElementById('g-cancel').addEventListener('click', function(){ gate.close ? gate.close() : gate.removeAttribute('open'); });
   gGo.addEventListener('click', function(e){ if(gGo.hasAttribute('disabled')){ e.preventDefault(); return; } setTimeout(function(){ gate.close && gate.close(); }, 100); });
   document.querySelectorAll('[data-pay]').forEach(function(a){
@@ -783,31 +754,6 @@
   });
   setTrack(1);
 
-  /* Запись: проверка и переход в Telegram */
-  var form = document.getElementById('signup-form');
-  var goal = document.getElementById('goal'), err = document.getElementById('goal-err');
-  goal.addEventListener('input', function(){ err.textContent = ''; goal.removeAttribute('aria-invalid'); });
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    if(!goal.value.trim()){
-      err.textContent = 'Напишите хотя бы одну задачу — так я подскажу подходящий тариф и проект.';
-      goal.setAttribute('aria-invalid', 'true');
-      goal.focus();
-      return;
-    }
-    var ageErr = document.getElementById('age-err');
-    if(!document.getElementById('age14').checked){
-      ageErr.textContent = 'Курс для участников от 14 лет — подтвердите, пожалуйста.';
-      return;
-    }
-    ageErr.textContent = '';
-    var text = 'Здравствуйте! Интересует курс по ИИ.\n' +
-      'Тариф: ' + form.plan.value + '\n' +
-      'Опыт с ИИ: ' + form.exp.value + '\n' +
-      'Что хочу делать с ИИ: ' + goal.value.trim() + '\n' +
-      'Участнику есть 14 лет.';
-    window.open('https://t.me/' + TG_USERNAME + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
-  });
 })();
 </script>
 <script src="assets/fx.js" data-page="school"></script>
