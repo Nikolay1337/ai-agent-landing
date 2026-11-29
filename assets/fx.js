@@ -318,7 +318,7 @@
       ib.querySelector('.rb-tilt').style.transition = 'transform .6s ease';
       ib.querySelector('.rb-tilt').style.transform = curX > from.left ? 'rotate(14deg)' : 'rotate(-14deg)';
       ib.style.transform = 'translate(' + Math.round(curX - from.left) + 'px,' + Math.round(curY - from.top) + 'px) scale(' + k.toFixed(3) + ')';
-      document.documentElement.classList.remove('intro');
+      setTimeout(function(){ document.documentElement.classList.remove('intro'); }, 380);
       setTimeout(function(){
         bot.classList.remove('docked');
         intro.parentNode && intro.parentNode.removeChild(intro);
