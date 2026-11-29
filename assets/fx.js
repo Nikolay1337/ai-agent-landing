@@ -350,6 +350,10 @@
       var m = Math.max(14, (window.innerWidth - 1160) / 2 - w - 14);
       x = left ? Math.max(m, window.innerWidth >= 1240 ? 58 : 14) : window.innerWidth - w - m;
       y = window.innerHeight * [.58, .42, .64, .5][i % 4] - h / 2;
+      if ((window.innerWidth - 1160) / 2 < w + 20){
+        /* по бокам от контента нет места — робот ждёт в правом нижнем углу, над кнопкой «Наверх» */
+        left = false; x = window.innerWidth - w - 14; y = window.innerHeight - h - 84;
+      }
       if (row){
         /* рядом с кнопками, слева от них: робот «показывает» на них рукой */
         var btn = row.firstElementChild ? row.firstElementChild.getBoundingClientRect() : row.getBoundingClientRect();
