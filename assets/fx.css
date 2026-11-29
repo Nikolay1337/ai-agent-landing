@@ -106,7 +106,7 @@
 .hero-bot .rb-bubble{bottom:auto;top:26px;right:auto;left:calc(100% + 6px);border-radius:16px 16px 16px 4px;transform-origin:left center;max-width:230px;text-align:left}
 .hero-bot .orbit{position:absolute;left:50%;top:50%;width:210px;height:210px;margin:-112px 0 0 -105px;border-radius:50%;border:1px dashed rgba(83,200,240,.35);animation:fxSpin 24s linear infinite;pointer-events:none}
 .hero-bot .orbit::before{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:#53c8f0;box-shadow:0 0 12px #53c8f0}
-@media (max-width:640px){.hero-bot{display:none}}
+@media (max-width:640px){.hero .hero-bot,.hero-bot{width:104px;margin:0 0 14px calc(50% - 128px)!important}.hero-bot .orbit{width:150px;height:150px;margin:-80px 0 0 -75px}.hero-bot .rb-bubble{top:14px;left:calc(100% + 4px);max-width:146px;font-size:13px;padding:8px 11px}}
 
 /* ===== Светящаяся плашка в шапке ===== */
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}

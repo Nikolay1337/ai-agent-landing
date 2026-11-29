@@ -275,7 +275,7 @@
   var heroBot = document.querySelector('.hero-bot');
   var heroBubble = null;
   if (heroBot){
-    heroBot.innerHTML = '<div class="orbit"></div>' + robotSVG() + '<div class="rb-bubble">Привет! Я ваш будущий ИИ-агент</div>';
+    heroBot.innerHTML = '<div class="orbit"></div>' + robotSVG() + '<div class="rb-bubble">' + ({school: 'Привет! Я ИИ-агент. Листайте вниз — покажу, чему научу ↓'}[PAGE] || 'Привет! Я ваш будущий ИИ-агент') + '</div>';
     heroBubble = heroBot.querySelector('.rb-bubble');
     heroBot.setAttribute('role', 'img');
     heroBot.setAttribute('aria-label', 'Анимированный робот машет рукой');
