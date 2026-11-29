@@ -306,6 +306,12 @@
     form{padding:18px}
     .demo{padding:14px;text-align:left}
   }
+  /* Кнопка «Наверх» */
+  .to-top{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:25;width:52px;height:52px;border-radius:50%;border:1px solid var(--line2);background:rgba(20,29,36,.9);color:var(--accent);display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 10px 28px -10px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s var(--ease),transform .25s var(--ease),visibility .25s,border-color .2s,background .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .to-top.show{opacity:1;visibility:visible;transform:none}
+  .to-top:hover,.to-top:focus-visible{border-color:var(--accent);background:var(--accent);color:var(--accent-ink);outline:none}
+  .to-top svg{width:22px;height:22px}
+  @media (max-width:640px){.to-top{width:48px;height:48px;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}}
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
     .reveal{opacity:1;transform:none}
@@ -319,7 +325,7 @@
 
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#top" title="Наверх"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>Школа ИИ-зи</a>
+    <a class="logo" href="/" title="На главную"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>Школа ИИ-зи</a>
     <nav class="links" aria-label="Разделы">
       <a href="#program">Программа</a>
       <a href="#format">Формат</a>
@@ -860,5 +866,16 @@
 })();
 </script>
 <script src="assets/fx.js" data-page="school"></script>
+<button type="button" class="to-top" id="to-top" aria-label="Наверх" title="Наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('to-top'); if(!b) return;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches, tick=false;
+  function upd(){ b.classList.toggle('show', window.scrollY > window.innerHeight*0.8); tick=false; }
+  window.addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(upd); } },{passive:true});
+  b.addEventListener('click',function(){ window.scrollTo({top:0,behavior:reduce?'auto':'smooth'}); b.blur(); });
+  upd();
+})();
+</script>
 </body>
 </html>
