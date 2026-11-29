@@ -403,7 +403,7 @@
           <button class="mod-head" type="button" aria-expanded="true" aria-controls="m1" id="h1b">
             <span class="mod-n">1</span>
             <span class="mod-t"><b>Основы Microsoft Office</b><span>Word, Excel и PowerPoint с нуля · 4 занятия по 1,5 часа</span></span>
-            <span class="tag p">только «AI + Microsoft Office»</span>
+            <span class="tag p">только «AI Max + Microsoft Office»</span>
             <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="mod-body" id="m1" role="region" aria-labelledby="h1b"><div><div class="mod-inner">
@@ -477,9 +477,9 @@
       <p class="sub reveal">Пилотная цена для первых трёх групп. Оплата 100% перед стартом. После оплаты придут расписание, программа и ссылка на занятия. Участие — с 14 лет.</p>
       <div class="plans">
         <div class="plan reveal">
-          <h3>AI + Microsoft Office</h3>
+          <h3>AI Max + Microsoft Office</h3>
           <p class="for">Если хотите с нуля освоить Office и научиться работать с ИИ-агентом.</p>
-          <div class="price"><s>33 000 ₽</s>19 990 ₽<small>за курс</small></div>
+          <div class="price"><s>35 000 ₽</s>19 990 ₽<small>за курс</small></div>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 1: основы Microsoft Office</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 2: окружение и ИИ-агент, MCP</li>
@@ -546,7 +546,7 @@
         <details><summary>Нужен ли Microsoft Office?</summary><p>Нет. Если Office нет, работаем бесплатно в Яндекс Документах в браузере — понадобится только аккаунт Яндекс ID. К каждому занятию дадим памятку, где там нужные кнопки.</p></details>
         <details><summary>Какой компьютер нужен?</summary><p>Ноутбук или компьютер на Windows или macOS, стабильный интернет, микрофон. Телефона для занятий будет мало: нужно работать с файлами и показывать экран.</p></details>
         <details><summary>Где проходят занятия?</summary><p>Онлайн-созвон по ссылке, ничего покупать не нужно. Каждый участник может показать свой экран, чтобы разобрать задачу.</p></details>
-        <details><summary>Чем отличаются тарифы?</summary><p>«AI + Microsoft Office» включает все три модуля. «AI Max» — без первого модуля про офисные задачи, сразу к ИИ-агенту и проекту.</p></details>
+        <details><summary>Чем отличаются тарифы?</summary><p>«AI Max + Microsoft Office» включает все три модуля. «AI Max» — без первого модуля про офисные задачи, сразу к ИИ-агенту и проекту.</p></details>
         <details><summary>Как проходит оплата и можно ли вернуть деньги?</summary><p>Оплата 100% перед стартом картой или СБП, чек приходит на почту. Если отказаться не позднее чем за 24 часа до первого занятия, вернём всю сумму; если позже — 50%; после начала первого занятия деньги не возвращаются. Подробно — в <a href="oferta/">оферте</a>.</p></details>
         <details><summary>Когда старт?</summary><p>Даты и свободные места — в разделе <a href="#streams">«Потоки»</a>. Если удобного нет, оставьте заявку — подберём.</p></details>
       </div>
@@ -573,7 +573,7 @@
     </div>
     <label for="g-plan">Тариф
       <select id="g-plan">
-        <option value="full">AI + Microsoft Office — 19 990 ₽</option>
+        <option value="full">AI Max + Microsoft Office — 19 990 ₽</option>
         <option value="agent">AI Max — 16 990 ₽</option>
       </select>
     </label>
@@ -614,13 +614,13 @@
   /* Ссылки на оплату Robokassa для каждого тарифа (вставить после активации магазина).
      Пока ссылка пустая, кнопка открывает Telegram с сообщением о тарифе и группе. */
   var PAY_LINKS = {
-    full:  "",  /* «AI + Microsoft Office», 19 990 ₽ */
+    full:  "",  /* «AI Max + Microsoft Office», 19 990 ₽ */
     agent: ""   /* «AI Max», 16 990 ₽ */
   };
   /* Откуда брать потоки: файл streams.json рядом с сайтом
      (позже сюда можно подставить ссылку на опубликованную таблицу или API бота). */
   var STREAMS_URL = "streams.json";
-  var PLAN_NAMES = { full: "«AI + Microsoft Office» (19 990 ₽)", agent: "«AI Max» (16 990 ₽)" };
+  var PLAN_NAMES = { full: "«AI Max + Microsoft Office» (19 990 ₽)", agent: "«AI Max» (16 990 ₽)" };
   var MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
   function fmtDate(d){ if(!d) return null; var p = d.split('-'); return (+p[2]) + ' ' + MONTHS[+p[1]-1]; }
   function seatsWord(n){ var m10=n%10, m100=n%100; return (m10===1&&m100!==11)?'место':(m10>=2&&m10<=4&&(m100<12||m100>14))?'места':'мест'; }
