@@ -357,7 +357,7 @@
       if (row){
         /* рядом с кнопками, слева от них: робот «показывает» на них рукой */
         var btn = row.firstElementChild ? row.firstElementChild.getBoundingClientRect() : row.getBoundingClientRect();
-        x = Math.max(14, btn.left - w - 34);
+        x = Math.max(14, btn.left - w - 62);
         y = Math.min(window.innerHeight - h - 14, Math.max(70, btn.top + btn.height / 2 - h * .45));
         left = false; /* облачко уходит влево, не закрывая заголовок */
       }
