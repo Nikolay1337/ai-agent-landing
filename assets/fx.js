@@ -302,7 +302,7 @@
 
   function place(i, instant){
     var w = bot.offsetWidth, h = bot.offsetHeight || w * 1.3, x, y, left;
-    if (isMob()){ x = window.innerWidth - w - 10; y = window.innerHeight - h - 14; left = false; }
+    if (isMob()){ x = window.innerWidth - w - 10; y = window.innerHeight - h - 76; left = false; } /* над кнопкой «Наверх» (48px + отступы) */
     else {
       left = i % 2 === 1;
       var m = Math.max(14, (window.innerWidth - 1160) / 2 - w - 14);
