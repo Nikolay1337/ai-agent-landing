@@ -124,3 +124,21 @@
   #fx *,.rb,.rb *,.cta-glow::after,.cta-glow svg,.hero-bot .orbit{animation:none!important}
   #bot{transition:opacity .3s}
 }
+
+/* ===== Интро: большой робот здоровается и улетает в маленького ===== */
+#intro{position:fixed;inset:0;z-index:40;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#intro .ib{position:absolute;left:24%;top:50%;width:260px;transform:translate(-50%,-50%)}
+#intro .ib-fly{transform-origin:0 0;transition:transform 1.15s cubic-bezier(.55,0,.25,1),opacity .4s ease}
+#intro .orbit{position:absolute;left:50%;top:50%;width:360px;height:360px;margin:-190px 0 0 -180px;border-radius:50%;border:1px dashed rgba(83,200,240,.38);animation:fxSpin 24s linear infinite;pointer-events:none;transition:opacity .4s}
+#intro .orbit::before{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:#53c8f0;box-shadow:0 0 12px #53c8f0}
+#intro .rb-bubble{bottom:auto;top:40px;right:auto;left:calc(100% + 26px);max-width:300px;font-size:18px;line-height:1.45;padding:14px 18px;border-radius:18px 18px 18px 4px;transform-origin:left center;text-align:left}
+#intro .ib-hint{position:absolute;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translateX(-50%);color:rgba(234,242,244,.55);font-size:13.5px;letter-spacing:.02em;opacity:0;transition:opacity .6s .9s}
+#intro.ready .ib-hint{opacity:1}
+#intro.go .orbit,#intro.go .rb-bubble,#intro.go .ib-hint{opacity:0!important;transition-delay:0s}
+@media (max-width:700px){
+  #intro .ib{left:50%;top:40%;width:170px}
+  #intro .orbit{width:240px;height:240px;margin:-128px 0 0 -120px}
+  #intro .rb-bubble{top:calc(100% + 30px);left:50%;transform:translateX(-50%) scale(.92);transform-origin:center top;border-radius:18px;max-width:260px;width:max-content;font-size:16px;text-align:center}
+  #intro .rb-bubble.show{transform:translateX(-50%)}
+}
+@media (prefers-reduced-motion:reduce){#intro{display:none}}

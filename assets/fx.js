@@ -291,6 +291,47 @@
   }
 
   var curX = -200, curY = window.innerHeight * .6, curIdx = -1, sayTimer, said = {};
+  /* ---------- Интро: большой робот здоровается, потом улетает и становится спутником ---------- */
+  var introOn = document.documentElement.classList.contains('intro') && !reduce;
+  var intro = null;
+  if (introOn){
+    bot.classList.add('docked');
+    intro = document.createElement('div');
+    intro.id = 'intro';
+    intro.setAttribute('role', 'dialog');
+    intro.setAttribute('aria-label', 'Приветствие: нажмите, чтобы продолжить');
+    intro.innerHTML = '<div class="ib"><div class="ib-fly"><div class="orbit"></div><div class="rb-tilt">' + robotSVG() + '</div>' +
+      '<div class="rb-bubble">' + ({school: 'Привет! Я ИИ-агент 👋<br>Покажу, чему вы научитесь — и как поручать мне работу'}[PAGE] || 'Привет! Я ваш будущий ИИ-агент') + '</div></div></div>' +
+      '<div class="ib-hint">Нажмите или пролистайте, чтобы продолжить</div>';
+    document.body.appendChild(intro);
+    var ib = intro.querySelector('.ib-fly'), ibBubble = intro.querySelector('.rb-bubble'), finished = false, autoT;
+    setTimeout(function(){ ib.classList.add('wave'); ibBubble.classList.add('show'); intro.classList.add('ready'); }, 350);
+    setTimeout(function(){ ib.classList.remove('wave'); }, 2400);
+    var finishIntro = function(){
+      if (finished) return; finished = true; clearTimeout(autoT);
+      try { sessionStorage.setItem('iizi-intro', '1'); } catch(e){}
+      ['wheel', 'touchmove', 'keydown'].forEach(function(t){ window.removeEventListener(t, finishIntro); });
+      /* куда прилетит маленький робот */
+      place(Math.max(curIdx, 0), true);
+      var from = ib.getBoundingClientRect(), k = bot.offsetWidth / from.width;
+      intro.classList.add('go');
+      ib.querySelector('.rb-tilt').style.transition = 'transform .6s ease';
+      ib.querySelector('.rb-tilt').style.transform = curX > from.left ? 'rotate(14deg)' : 'rotate(-14deg)';
+      ib.style.transform = 'translate(' + Math.round(curX - from.left) + 'px,' + Math.round(curY - from.top) + 'px) scale(' + k.toFixed(3) + ')';
+      document.documentElement.classList.remove('intro');
+      setTimeout(function(){
+        bot.classList.remove('docked');
+        intro.parentNode && intro.parentNode.removeChild(intro);
+        wave(bot);
+        var i = Math.max(curIdx, 0); said[i] = 1;
+        setTimeout(function(){ say(SAY[i]); }, 300);
+      }, 1150);
+    };
+    intro.addEventListener('click', finishIntro);
+    ['wheel', 'touchmove', 'keydown'].forEach(function(t){ window.addEventListener(t, finishIntro, {passive: true}); });
+    autoT = setTimeout(finishIntro, 3800);
+  }
+
   function say(text, ms){
     if (!text) return;
     bubble.textContent = text;
@@ -403,7 +444,7 @@
       var i = Math.max(curIdx, 0);
       requestAnimationFrame(function(){ place(i); if (!said[i]){ said[i] = 1; say(SAY[i]); } else say('Я с вами, листайте дальше', 2600); });
     }, {threshold: 0}).observe(heroBot);
-  } else {
+  } else if (!introOn) {
     jumpTo(window.innerWidth + 60, window.innerHeight * .6);
     setTimeout(function(){ wave(bot); }, 1500);
   }

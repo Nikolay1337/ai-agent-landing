@@ -306,9 +306,11 @@
     form{padding:18px}
     .demo{padding:14px;text-align:left}
   }
-  /* Большой робот в первом экране: слева над заголовком, на узких экранах — по центру */
-  .hero .hero-bot{margin:0 0 22px 30px}
-  @media (max-width:880px){ .hero .hero-bot{margin:0 auto 18px} }
+  /* Интро: пока робот здоровается, шапка и первый экран спрятаны, потом «подтягиваются» */
+  header,main .hero{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  html.intro header{opacity:0;transform:translateY(-14px)}
+  html.intro main .hero{opacity:0;transform:translateY(34px)}
+  html.intro body{overflow:hidden}
   /* Кнопка «Наверх» */
   .to-top{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:25;width:52px;height:52px;border-radius:50%;border:1px solid var(--line2);background:rgba(20,29,36,.9);color:var(--accent);display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 10px 28px -10px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s var(--ease),transform .25s var(--ease),visibility .25s,border-color .2s,background .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .to-top.show{opacity:1;visibility:visible;transform:none}
@@ -321,7 +323,12 @@
     html{scroll-behavior:auto}
   }
 </style>
-<link rel="stylesheet" href="assets/fx.css?v=1795991120">
+<link rel="stylesheet" href="assets/fx.css?v=1795991924">
+<script>
+/* Интро с большим роботом: один раз за сессию, ?intro — показать снова */
+(function(){try{var d=document.documentElement;if(/[?&]intro\b/.test(location.search))sessionStorage.removeItem('iizi-intro');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('iizi-intro')){d.classList.add('intro');setTimeout(function(){d.classList.remove('intro')},6000);}}catch(e){}})();
+</script>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div></div>
@@ -343,7 +350,6 @@
 <main id="top">
   <div class="wrap hero">
     <div class="reveal">
-      <div class="hero-bot"></div>
       <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Онлайн-курс · для школьников и взрослых</span>
       <h1>Научитесь работать с <span class="hl">ИИ</span> — от первых задач до своего проекта</h1>
       <p class="lead">Живые занятия в небольшой группе. Без программирования и с нуля.</p>
@@ -869,7 +875,7 @@
 
 })();
 </script>
-<script src="assets/fx.js?v=1795991120" data-page="school"></script>
+<script src="assets/fx.js?v=1795991924" data-page="school"></script>
 <button type="button" class="to-top" id="to-top" aria-label="Наверх" title="Наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
 <script>
 (function(){
