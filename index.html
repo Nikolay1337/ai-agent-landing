@@ -6,7 +6,7 @@
 <title>Школа ИИ-зи — живой онлайн-курс в мини-группах по 4 человека</title>
 <meta name="description" content="Живой онлайн-курс по работе с ИИ: документы, таблицы и презентации с ИИ, настройка ИИ-агента и MCP, индивидуальный проект. Мини-группы по 4 человека, занятия 3 раза в неделю в 19:00 по Москве.">
 <meta property="og:title" content="Школа ИИ-зи: от первого запроса до своего проекта">
-<meta property="og:description" content="Живые занятия в мини-группах по 4 человека. Основы Microsoft Office, ИИ-агент и MCP, индивидуальный проект.">
+<meta property="og:description" content="Живые занятия в мини-группах по 4 человека. ИИ-агент и MCP, индивидуальный проект, бонусом — основы Microsoft Office.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0b1014">
 <!-- Сюда вставьте счётчик Яндекс Метрики -->
@@ -313,6 +313,12 @@
   main > :not(.hero),footer{transition:opacity .6s ease .5s}
   html.intro main > :not(.hero),html.intro footer{opacity:0}
   html.intro body{overflow:hidden}
+  /* Шапка: связь в Telegram рядом с кнопкой заказа */
+  .hdr-act{display:flex;align-items:center;gap:10px}
+  .tg-ic{width:46px;height:46px;flex:none;border-radius:12px;border:1px solid var(--line2);display:grid;place-items:center;color:var(--accent2);background:rgba(20,29,36,.6);transition:border-color .2s,background .2s,color .2s,transform .2s}
+  .tg-ic svg{width:20px;height:20px;margin-left:-2px}
+  .tg-ic:hover,.tg-ic:focus-visible{border-color:var(--accent);background:var(--accent);color:var(--accent-ink);outline:none;transform:translateY(-1px)}
+  @media (max-width:520px){ .hdr-act{gap:8px} .tg-ic{width:42px;height:42px} }
   /* Кнопка «Наверх» */
   .to-top{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:25;width:52px;height:52px;border-radius:50%;border:1px solid var(--line2);background:rgba(20,29,36,.9);color:var(--accent);display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 10px 28px -10px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s var(--ease),transform .25s var(--ease),visibility .25s,border-color .2s,background .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .to-top.show{opacity:1;visibility:visible;transform:none}
@@ -325,7 +331,7 @@
     html{scroll-behavior:auto}
   }
 </style>
-<link rel="stylesheet" href="assets/fx.css?v=1795992572">
+<link rel="stylesheet" href="assets/fx.css?v=1795993791">
 <script>
 /* Интро с большим роботом: один раз за сессию, ?intro — показать снова */
 (function(){try{var d=document.documentElement;if(/[?&]intro\b/.test(location.search))sessionStorage.removeItem('iizi-intro');
@@ -345,7 +351,10 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
       <a href="#streams">Потоки</a>
       <a href="#faq">Вопросы</a>
     </nav>
-    <a class="btn ghost cta-glow" href="#plans"><span class="long">Оформить заказ</span><span class="short">Заказ</span></a>
+    <div class="hdr-act">
+      <a class="tg-ic" href="https://t.me/ngafitulin" target="_blank" rel="noopener" aria-label="Написать в Telegram" title="Написать в Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.4 13.1 1.7 11.6c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></svg></a>
+      <a class="btn ghost cta-glow" href="#plans"><span class="long">Оформить заказ</span><span class="short">Заказ</span></a>
+    </div>
   </div>
 </header>
 
@@ -384,9 +393,9 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
       <p class="sub reveal">С нуля, опыт с нейросетями не нужен.</p>
       <div class="who">
         <div class="card reveal">
-          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-6h6v6"/></svg></div>
-          <strong>Предпринимателю</strong>
-          <span>Отчёты, презентации, коммерческие предложения и разбор данных — без лишнего сотрудника.</span>
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M5.6 5.6l2.1 2.1"/><path d="M3 12h3"/><circle cx="12" cy="13" r="5"/><path d="M12 11v2l1.5 1.5"/></svg></div>
+          <strong>Школьникам и студентам</strong>
+          <span>ИИ для учёбы, проектов и первого портфолио.</span>
         </div>
         <div class="card reveal">
           <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
@@ -394,9 +403,9 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
           <span>Аналитику, маркетологу, менеджеру: рутина за минуты, а у вас — время на то, за что ценят.</span>
         </div>
         <div class="card reveal">
-          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M5.6 5.6l2.1 2.1"/><path d="M3 12h3"/><circle cx="12" cy="13" r="5"/><path d="M12 11v2l1.5 1.5"/></svg></div>
-          <strong>Школьникам и студентам</strong>
-          <span>Школьникам и студентам: ИИ для учёбы, проектов и первого портфолио.</span>
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-6h6v6"/></svg></div>
+          <strong>Предпринимателю</strong>
+          <span>Отчёты, презентации, коммерческие предложения и разбор данных — самостоятельно, без лишнего сотрудника. Или отправьте на курс своего сотрудника, чтобы он работал быстрее и эффективнее.</span>
         </div>
       </div>
     </div>
@@ -406,39 +415,20 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
     <div class="wrap prog-wrap">
       <div class="track reveal">
         <h2>Программа</h2>
-        <p class="sub">Три модуля: от первых задач в офисе до своего проекта с ИИ-агентом. Нажмите на модуль, чтобы раскрыть.</p>
+        <p class="sub">Три модуля: свой ИИ-агент, проект с ним и бонусом — основы Microsoft Office. Нажмите на модуль, чтобы раскрыть.</p>
         <div class="track-bar" aria-hidden="true"><div class="track-fill" id="track-fill"></div></div>
         <div class="track-txt" id="track-txt">Модуль 1 из 3</div>
         <div class="phases">
-          <div class="phase ph-p"><i aria-hidden="true"></i>Модуль 1: основы офиса</div>
-          <div class="phase ph-t"><i aria-hidden="true"></i>Модуль 2: свой ИИ-агент</div>
-          <div class="phase ph-f"><i aria-hidden="true"></i>Модуль 3: индивидуальный проект</div>
+          <div class="phase ph-p"><i aria-hidden="true"></i>Модуль 1: свой ИИ-агент</div>
+          <div class="phase ph-t"><i aria-hidden="true"></i>Модуль 2: индивидуальный проект</div>
+          <div class="phase ph-f"><i aria-hidden="true"></i>Модуль 3 (бонус): основы Microsoft Office</div>
         </div>
       </div>
 
       <ol class="mods" id="mods">
         <li class="mod open">
-          <button class="mod-head" type="button" aria-expanded="true" aria-controls="m1" id="h1b">
+          <button class="mod-head" type="button" aria-expanded="true" aria-controls="m2" id="h2b">
             <span class="mod-n">1</span>
-            <span class="mod-t"><b>Основы Microsoft Office</b><span>Word, Excel и PowerPoint с нуля · 4 занятия по 1,5 часа</span></span>
-            <span class="tag p">только «ИИ Max + Microsoft Office»</span>
-            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div class="mod-body" id="m1" role="region" aria-labelledby="h1b"><div><div class="mod-inner">
-            <ul>
-              <li>PowerPoint: слайды, макеты, оформление, картинки, таблицы и диаграммы</li>
-              <li>Word: шрифты, отступы, табуляция, списки, таблицы и оглавление</li>
-              <li>Excel: ячейки и форматы, формулы, сортировка, фильтры и диаграммы</li>
-              <li>Делаете всё вместе с преподавателем, после занятия — персональное домашнее задание</li>
-              <li>Последнее занятие — командная практика: задания в парах и защита результата</li>
-              <li>Работаем в Microsoft Office или бесплатно в Яндекс Документах</li>
-            </ul>
-            <div class="outcome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Сами делаете документы, таблицы и презентации, а в модуле 2 научитесь делать их с ИИ в разы быстрее</div>
-          </div></div></div>
-        </li>
-        <li class="mod">
-          <button class="mod-head" type="button" aria-expanded="false" aria-controls="m2" id="h2b">
-            <span class="mod-n">2</span>
             <span class="mod-t"><b>Окружение и ИИ-агент</b><span>Модель, агент, контекст, MCP</span></span>
             <span class="tag p">оба курса</span>
             <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
@@ -457,7 +447,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
         </li>
         <li class="mod">
           <button class="mod-head" type="button" aria-expanded="false" aria-controls="m3" id="h3b">
-            <span class="mod-n">3</span>
+            <span class="mod-n">2</span>
             <span class="mod-t"><b>Индивидуальный проект</b><span>Своя задача от идеи до демо</span></span>
             <span class="tag f">оба курса</span>
             <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
@@ -472,6 +462,25 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
             <div class="outcome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Готовый проект, который можно показать</div>
           </div></div></div>
         </li>
+        <li class="mod">
+          <button class="mod-head" type="button" aria-expanded="false" aria-controls="m1" id="h1b">
+            <span class="mod-n">3</span>
+            <span class="mod-t"><b>Бонус: основы Microsoft Office</b><span>Word, Excel и PowerPoint с нуля · 4 занятия по 1,5 часа</span></span>
+            <span class="tag p">только «ИИ Max + Microsoft Office»</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="mod-body" id="m1" role="region" aria-labelledby="h1b"><div><div class="mod-inner">
+            <ul>
+              <li>PowerPoint: слайды, макеты, оформление, картинки, таблицы и диаграммы</li>
+              <li>Word: шрифты, отступы, табуляция, списки, таблицы и оглавление</li>
+              <li>Excel: ячейки и форматы, формулы, сортировка, фильтры и диаграммы</li>
+              <li>Делаете всё вместе с преподавателем, после занятия — персональное домашнее задание</li>
+              <li>Последнее занятие — командная практика: задания в парах и защита результата</li>
+              <li>Работаем в Microsoft Office или в бесплатном онлайн-редакторе — всё нужное уже включено в курс</li>
+            </ul>
+            <div class="outcome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Уверенно делаете документы, таблицы и презентации сами — и ещё быстрее вместе с ИИ-агентом</div>
+          </div></div></div>
+        </li>
       </ol>
     </div>
   </section>
@@ -483,8 +492,8 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
       <ul class="fmt">
         <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3V9z"/></svg><b>Живые созвоны</b><span>Онлайн по видеосвязи. Каждый участник может показать свой экран.</span></li>
         <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M15 20a4.5 4.5 0 0 1 6-4.2"/></svg><b>Небольшая группа</b><span>Каждого услышат, ни один вопрос не потеряется.</span></li>
-        <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><b>Чат группы</b><span>В Telegram: вопросы между занятиями, примеры, обмен опытом.</span></li>
-        <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4"/><path d="M8 20h8"/></svg><b>Без лишних покупок</b><span>Нет Microsoft Office? Работаем бесплатно в Яндекс Документах.</span></li>
+        <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><b>Чат группы</b><span>Общий чат: вопросы между занятиями, примеры, обмен опытом.</span></li>
+        <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4"/><path d="M8 20h8"/></svg><b>Всё включено</b><span>Сервисы для занятий уже входят в стоимость курса. Отдельно оплачивается только подписка на зарубежную ИИ-модель и то, что нужно для её работы.</span></li>
       </ul>
     </div>
   </section>
@@ -500,9 +509,9 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
           <p class="for">Если с документами и таблицами уже всё в порядке и нужен именно ИИ-агент.</p>
           <div class="price"><s>30 000 ₽</s>16 990 ₽<small>за курс · 6 занятий</small></div>
           <ul>
-            <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Модуль 1: основы Microsoft Office</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 2: окружение и ИИ-агент, MCP</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 3: индивидуальный проект</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 1: свой ИИ-агент, MCP</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 2: индивидуальный проект</li>
+            <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Бонус: основы Microsoft Office</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Группа до 4 человек, 3 занятия в неделю, 19:00 МСК</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Чат группы и разбор вашего проекта</li>
           </ul>
@@ -511,12 +520,12 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
         </div>
         <div class="plan reveal">
           <h3>ИИ Max + Microsoft Office</h3>
-          <p class="for">Если хотите с нуля освоить Office и научиться работать с ИИ-агентом.</p>
+          <p class="for">ИИ-агент и свой проект, плюс бонусом — основы Office с нуля.</p>
           <div class="price"><s>35 000 ₽</s>19 990 ₽<small>за курс · 10 занятий</small></div>
           <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 1: основы Microsoft Office</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 2: окружение и ИИ-агент, MCP</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 3: индивидуальный проект</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 1: свой ИИ-агент, MCP</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 2: индивидуальный проект</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Бонус: основы Microsoft Office</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Группа до 4 человек, 3 занятия в неделю, 19:00 МСК</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Чат группы и разбор вашего проекта</li>
           </ul>
@@ -524,7 +533,8 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
           <a class="btn ghost" href="https://t.me/ngafitulin" target="_blank" rel="noopener" data-ask="full">Есть вопрос</a>
         </div>
       </div>
-      <p class="pay-note reveal">Оплата картой или СБП через Robokassa, чек приходит на почту. Оплачивая, вы принимаете <a href="oferta/">оферту</a>. Не знаете, какой курс выбрать? Нажмите «Есть вопрос» — подскажу в Telegram.</p>
+      <p class="pay-note reveal">Оплата картой или СБП через Robokassa, чек приходит на почту. Оплачивая, вы принимаете <a href="oferta/">оферту</a>.</p>
+      <p class="pay-note reveal">Не знаете, какой курс выбрать? Свяжитесь с менеджером — нажмите «Есть вопрос».</p>
     </div>
   </section>
 
@@ -541,7 +551,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
       <div class="proof reveal">
         <div>
           <h2>Учит практик, а не теоретик</h2>
-          <p>Меня зовут Николай, я руковожу командой системных аналитиков и каждый день работаю с ИИ-агентами: документы, анализ, автоматизация и собственные проекты. На курсе показываю то, что работает у меня, а не пересказ чужих статей.</p>
+          <p>Меня зовут Николай, я руковожу командой системных аналитиков в одной из крупнейших бигтех-компаний страны и каждый день работаю с ИИ-агентами: документы, анализ, автоматизация и собственные проекты. На курсе показываю то, что работает у меня, а не пересказ чужих статей.</p>
           <a class="btn ghost" href="#plans">Выбрать курс <span class="arr" aria-hidden="true">→</span></a>
         </div>
         <div class="mini-chat" aria-label="Пример задачи для ИИ-агента">
@@ -557,14 +567,13 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
   <section id="faq">
     <div class="wrap">
       <h2 class="reveal">Частые вопросы</h2>
-      <p class="sub reveal">Не нашли ответ — напишите в Telegram.</p>
       <div class="faq reveal">
         <details><summary>С какого возраста можно?</summary><p>С 14 лет включительно. Если участнику ещё нет 18, после оплаты понадобится согласие родителя — пришлю шаблон.</p></details>
         <details><summary>Нужен ли опыт с нейросетями?</summary><p>Нет. Начинаем с того, что такое ИИ и как ставить ему задачу. Достаточно уверенно пользоваться компьютером.</p></details>
-        <details><summary>Нужен ли Microsoft Office?</summary><p>Нет. Если Office нет, работаем бесплатно в Яндекс Документах в браузере — понадобится только аккаунт Яндекс ID. К каждому занятию дадим памятку, где там нужные кнопки.</p></details>
+        <details><summary>Нужен ли Microsoft Office?</summary><p>Нет. Если Office нет, работаем в бесплатном онлайн-редакторе в браузере — всё нужное уже включено в курс, к каждому занятию дадим памятку.</p></details>
         <details><summary>Какой компьютер нужен?</summary><p>Ноутбук или компьютер на Windows или macOS, стабильный интернет, микрофон. Телефона для занятий будет мало: нужно работать с файлами и показывать экран.</p></details>
         <details><summary>Где проходят занятия?</summary><p>Онлайн-созвон по ссылке, ничего покупать не нужно. Каждый участник может показать свой экран, чтобы разобрать задачу.</p></details>
-        <details><summary>Чем отличаются курсы?</summary><p>«ИИ Max + Microsoft Office» включает все три модуля. «ИИ Max» — без первого модуля про офисные задачи, сразу к ИИ-агенту и проекту.</p></details>
+        <details><summary>Чем отличаются курсы?</summary><p>«ИИ Max» — модули про ИИ-агента и свой проект. «ИИ Max + Microsoft Office» — то же самое плюс бонусный модуль с основами Word, Excel и PowerPoint.</p></details>
         <details><summary>Можно ли вернуть деньги?</summary><p>Да. До первого занятия — 100%. После начала — стоимость занятий, которые ещё не прошли: цена курса делится на число занятий. Например, «ИИ Max» — 6 занятий, если откажетесь после 2-го, вернётся стоимость 4 оставшихся. Достаточно написать мне в Telegram или на почту, деньги придут в течение 10 дней. Подробно — в <a href="oferta/">оферте</a>.</p></details>
         <details><summary>Как проходит оплата?</summary><p>Оплата 100% перед стартом картой или СБП через Robokassa, чек приходит на почту. Условия возврата — в вопросе выше и в <a href="oferta/">оферте</a>.</p></details>
         <details><summary>Когда старт?</summary><p>Даты и свободные места — в разделе <a href="#streams">«Потоки»</a>. Если удобного нет, оставьте заявку — подберём.</p></details>
@@ -622,7 +631,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
 <footer>
   <div class="wrap">
     <span>Школа ИИ-зи</span>
-    <span><a href="oferta/">Оферта</a> · <a href="politika/">Политика ПДн</a> · <a href="soglasie/">Согласие на обработку ПДн</a> · <a href="https://t.me/ngafitulin">Telegram</a></span>
+    <span><a href="oferta/">Оферта</a> · <a href="politika/">Политика ПДн</a> · <a href="soglasie/">Согласие на обработку ПДн</a></span>
   </div>
 </footer>
 
@@ -877,7 +886,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
 
 })();
 </script>
-<script src="assets/fx.js?v=1795992572" data-page="school"></script>
+<script src="assets/fx.js?v=1795993791" data-page="school"></script>
 <button type="button" class="to-top" id="to-top" aria-label="Наверх" title="Наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
 <script>
 (function(){
