@@ -322,11 +322,30 @@
   .note-box{display:flex;gap:14px;align-items:flex-start;margin-top:18px;padding:16px 20px;border-radius:var(--radius);border:1px solid rgba(233,196,106,.45);background:rgba(233,196,106,.08)}
   .note-box svg{flex:none;width:22px;height:22px;color:#e9c46a;margin-top:2px}
   .note-box p{margin:0;color:var(--text);font-size:15.5px;line-height:1.55}
-  .plans-foot{max-width:900px;margin-top:22px;display:grid;gap:12px}
-  .plans-foot .pay-note{margin:0;color:var(--muted);font-size:14.5px}
-  .help-note{margin:0;padding:14px 18px;border-radius:14px;border:1px solid rgba(94,224,168,.4);background:rgba(94,224,168,.07);color:var(--text);font-size:15.5px}
-  .help-note b{color:var(--accent2)}
-  @media (max-width:520px){ .note-box{padding:14px 16px;gap:12px} .note-box p,.help-note{font-size:15px} }
+  .plans-foot{max-width:900px;margin:18px 0 0;color:var(--muted);font-size:14.5px;line-height:1.6}
+  /* «Курсы» целиком помещается в экран при переходе из меню */
+  section[id]{scroll-margin-top:56px}
+  #plans{padding:40px 0 44px;scroll-margin-top:44px}
+  #plans .sub{margin-bottom:24px}
+  #plans .plan{padding:22px 24px;gap:11px}
+  #plans .plan ul{gap:7px;font-size:15px}
+  #plans .plan .btn{min-height:46px}
+  @media (max-width:520px){ .note-box{padding:14px 16px;gap:12px} .note-box p{font-size:15px} }
+  /* Частые вопросы + «Остались вопросы?» в одном блоке */
+  .faq-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"title ." "list ask";column-gap:64px;align-items:center}
+  .faq-title{grid-area:title}
+  .faq-grid .faq{grid-area:list;max-width:none}
+  .ask-col{grid-area:ask;text-align:center}
+  .ask-col h3{margin:0 0 8px;font-size:26px;letter-spacing:-.02em}
+  .ask-col p{margin:0 0 20px;color:var(--muted)}
+  .ask-btns{display:grid;gap:12px}
+  .ask-btns .btn{width:100%}
+  .bot-spot{height:170px}
+  @media (max-width:880px){
+    .faq-grid{grid-template-columns:1fr;grid-template-areas:"title" "list" "ask";row-gap:0}
+    .ask-col{margin-top:44px;max-width:420px;justify-self:center;width:100%}
+    .bot-spot{display:none}
+  }
   /* Шапка: связь в Telegram рядом с кнопкой заказа */
   .hdr-act{display:flex;align-items:center;gap:10px}
   .tg-ic{width:46px;height:46px;flex:none;border-radius:12px;border:1px solid var(--line2);display:grid;place-items:center;color:var(--accent2);background:rgba(20,29,36,.6);transition:border-color .2s,background .2s,color .2s,transform .2s}
@@ -345,7 +364,7 @@
     html{scroll-behavior:auto}
   }
 </style>
-<link rel="stylesheet" href="assets/fx.css?v=1795995500">
+<link rel="stylesheet" href="assets/fx.css?v=1795996705">
 <script>
 /* Интро с большим роботом: один раз за сессию, ?intro — показать снова */
 (function(){try{var d=document.documentElement;if(/[?&]intro\b/.test(location.search))sessionStorage.removeItem('iizi-intro');
@@ -529,7 +548,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 1: свой ИИ-агент, MCP</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 2: свой проект — сайт и бот</li>
             <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Бонус: основы Microsoft Office</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Группа до 4 человек, 3 занятия в неделю, 19:00 МСК</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Группа до 4 человек, 3 занятия в неделю по 1,5 часа, 19:00 МСК</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Чат группы и разбор вашего проекта</li>
           </ul>
           <a class="btn" href="#plans" data-pay="agent">Оформить заказ <span class="arr" aria-hidden="true">→</span></a>
@@ -543,17 +562,14 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 1: свой ИИ-агент, MCP</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 2: свой проект — сайт и бот</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Бонус: основы Microsoft Office</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Группа до 4 человек, 3 занятия в неделю, 19:00 МСК</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Группа до 4 человек, 3 занятия в неделю по 1,5 часа, 19:00 МСК</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Чат группы и разбор вашего проекта</li>
           </ul>
           <a class="btn" href="#plans" data-pay="full">Оформить заказ <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn ghost" href="https://t.me/ngafitulin" target="_blank" rel="noopener" data-ask="full">Есть вопрос</a>
         </div>
       </div>
-      <div class="plans-foot reveal">
-        <p class="pay-note">Оплата картой или СБП через Robokassa, чек приходит на почту. Оплачивая, вы принимаете <a href="oferta/">оферту</a>.</p>
-        <p class="help-note">Не знаете, какой курс выбрать? Свяжитесь с менеджером — нажмите <b>«Есть вопрос»</b>.</p>
-      </div>
+      <p class="plans-foot reveal">Оплата картой или СБП через Robokassa, чек приходит на почту. Оплачивая, вы принимаете <a href="oferta/">оферту</a>.<br>Не знаете, какой курс выбрать? Свяжитесь с менеджером — нажмите «Есть вопрос».</p>
     </div>
   </section>
 
@@ -583,9 +599,9 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
     </div>
   </section>
 
-  <section id="faq" data-bot="right">
-    <div class="wrap">
-      <h2 class="reveal">Частые вопросы</h2>
+  <section id="faq" data-bot="ask">
+    <div class="wrap faq-grid">
+      <h2 class="reveal faq-title">Частые вопросы</h2>
       <div class="faq reveal">
         <details><summary>С какого возраста можно?</summary><p>С 14 лет включительно. Если участнику ещё нет 18, после оплаты понадобится согласие родителя — пришлю шаблон.</p></details>
         <details><summary>Нужен ли опыт с нейросетями?</summary><p>Нет. Начинаем с того, что такое ИИ и как ставить ему задачу. Достаточно уверенно пользоваться компьютером.</p></details>
@@ -597,17 +613,15 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
         <details><summary>Как проходит оплата?</summary><p>Оплата 100% перед стартом картой или СБП через Robokassa, чек приходит на почту. Условия возврата — в вопросе выше и в <a href="oferta/">оферте</a>.</p></details>
         <details><summary>Когда старт?</summary><p>Даты и свободные места — в разделе <a href="#streams">«Потоки»</a>. Если удобного нет, оставьте заявку — подберём.</p></details>
       </div>
-    </div>
-  </section>
-
-  <section id="ask" class="alt" data-bot="center">
-    <div class="wrap" style="text-align:center">
-      <h2 class="reveal">Остались вопросы?</h2>
-      <p class="sub reveal" style="margin-left:auto;margin-right:auto">Напишите — помогу выбрать курс и группу.</p>
-      <div class="cta-row reveal" style="justify-content:center">
-        <a class="btn ghost" href="https://t.me/ngafitulin?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A3%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%BA%D1%83%D1%80%D1%81%D1%83%20%D0%BF%D0%BE%20%D0%98%D0%98." target="_blank" rel="noopener" data-ask>Есть вопрос</a>
-        <a class="btn" href="#plans">Оформить заказ <span class="arr" aria-hidden="true">→</span></a>
-      </div>
+      <aside class="ask-col reveal" id="ask" aria-labelledby="ask-title">
+        <h3 id="ask-title">Остались вопросы?</h3>
+        <p>Напишите — помогу выбрать курс и группу.</p>
+        <div class="ask-btns">
+          <a class="btn ghost cta-glow" href="#plans">Оформить заказ</a>
+          <a class="btn ghost" href="https://t.me/ngafitulin?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A3%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%BA%D1%83%D1%80%D1%81%D1%83%20%D0%BF%D0%BE%20%D0%98%D0%98." target="_blank" rel="noopener">Задать вопрос</a>
+        </div>
+        <div class="bot-spot" aria-hidden="true"></div>
+      </aside>
     </div>
   </section>
 </main>
@@ -905,7 +919,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
 
 })();
 </script>
-<script src="assets/fx.js?v=1795995500" data-page="school"></script>
+<script src="assets/fx.js?v=1795996705" data-page="school"></script>
 <button type="button" class="to-top" id="to-top" aria-label="Наверх" title="Наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
 <script>
 (function(){

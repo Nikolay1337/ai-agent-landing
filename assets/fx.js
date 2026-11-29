@@ -207,7 +207,7 @@
   var SAY = {
     hub: ['Привет! Я ИИ-агент. Выберите, с чего начнём', 'Слева — агент для бизнеса, справа — курс. Нажмите на любой', 'Сначала работаю в бизнесе, потом этому учат на курсе'],
     business: ['Спросите меня про продажи — отвечу за секунды', 'Таблицы оставьте мне, я не устаю', 'Нажмите на вкладку — покажу свой отчёт', 'Подключаюсь только на чтение. Ничего не сломаю', '14 дней бесплатно. Давайте знакомиться!'],
-    school: ['Живой курс в мини-группе: с нуля до своего ИИ-проекта', 'С нуля — всем найдётся задача', 'Нажмите на модуль — там всё по шагам', 'Живые занятия: я рядом на каждом', 'Выберите курс — дальше всё просто', 'Смотрите, где ещё есть места', 'Учит практик, который работает со мной каждый день', 'Остались вопросы? Ответы здесь', 'Жмите — отвечу на любой вопрос 👉']
+    school: ['Живой курс в мини-группе: с нуля до своего ИИ-проекта', 'С нуля — всем найдётся задача', 'Нажмите на модуль — там всё по шагам', 'Живые занятия: я рядом на каждом', 'Выберите курс — дальше всё просто', 'Смотрите, где ещё есть места', 'Учит практик, который работает со мной каждый день', 'Не нашли ответ? Жмите кнопку 👆']
   }[PAGE] || [];
   var FUN = ['Бип-буп! Я на связи 24/7', 'Щекотно!', 'Соберу отчёт быстрее, чем вы допьёте кофе', 'Могу и презентацию, и парсинг', 'Я тут, если что'];
 
@@ -345,7 +345,7 @@
     var w = bot.offsetWidth, h = bot.offsetHeight || w * 1.3, x, y, left;
     if (isMob()){ x = window.innerWidth - w - 10; y = window.innerHeight - h - 76; left = false; } /* над кнопкой «Наверх» (48px + отступы) */
     else {
-      var spot = blocks[i] && blocks[i].getAttribute('data-bot'), row = spot === 'center' && blocks[i].querySelector('.cta-row');
+      var spot = blocks[i] && blocks[i].getAttribute('data-bot'), row = spot === 'ask' && blocks[i].querySelector('.ask-btns'), slot = row && blocks[i].querySelector('.bot-spot');
       left = spot === 'right' ? false : spot === 'left' ? true : i % 2 === 1;
       var m = Math.max(14, (window.innerWidth - 1160) / 2 - w - 14);
       x = left ? Math.max(m, window.innerWidth >= 1240 ? 58 : 14) : window.innerWidth - w - m;
@@ -354,15 +354,15 @@
         /* по бокам от контента нет места — робот ждёт в правом нижнем углу, над кнопкой «Наверх» */
         left = false; x = window.innerWidth - w - 14; y = window.innerHeight - h - 84;
       }
-      if (row){
-        /* рядом с кнопками, слева от них: робот «показывает» на них рукой */
-        var btn = row.firstElementChild ? row.firstElementChild.getBoundingClientRect() : row.getBoundingClientRect();
-        x = Math.max(14, btn.left - w - 62);
-        y = Math.min(window.innerHeight - h - 14, Math.max(70, btn.top + btn.height / 2 - h * .45));
-        left = false; /* облачко уходит влево, не закрывая заголовок */
+      if (row && slot && slot.offsetHeight){
+        /* под кнопками «Оформить заказ» / «Задать вопрос»: робот показывает рукой вверх */
+        var br = row.getBoundingClientRect(), sr = slot.getBoundingClientRect();
+        x = br.left + br.width / 2 - w / 2;
+        y = Math.min(window.innerHeight - h - 14, Math.max(70, sr.top + 6));
+        left = false;
       }
     }
-    bot.classList.toggle('point', !!(spot === 'center' && !isMob()));
+    bot.classList.toggle('point-up', !!(row && !isMob()));
     var dx = x - curX;
     bot.classList.toggle('left', left);
     if (!instant && !reduce && Math.abs(dx) > 40){
@@ -423,11 +423,20 @@
     var s = stageOf(i);
     scenes.forEach(function(sc, k){ sc.classList.toggle('on', k === s); });
     stepEls.forEach(function(el, k){ el.classList.toggle('on', k === s); el.classList.toggle('done', k < s); });
-    if (!bot.classList.contains('docked')){
-      place(i);
-      if (!said[i] && !(isMob() && Object.keys(said).length)){ said[i] = 1; setTimeout(function(){ say(SAY[i]); }, reduce ? 0 : 900); }
-      else said[i] = 1;
-    }
+    if (!bot.classList.contains('docked')) schedule(i);
+  }
+  /* Перелёт и фраза — только после короткой паузы в прокрутке, чтобы робот не метался */
+  var placeT = null, pendingIdx = -1;
+  function schedule(i){
+    pendingIdx = i;
+    clearTimeout(placeT);
+    placeT = setTimeout(function(){
+      var k = pendingIdx; pendingIdx = -1; placeT = null;
+      if (k !== curIdx || bot.classList.contains('docked')) return;
+      place(k);
+      if (!said[k] && !(isMob() && Object.keys(said).length)){ said[k] = 1; setTimeout(function(){ say(SAY[k]); }, reduce ? 0 : 700); }
+      else said[k] = 1;
+    }, reduce ? 0 : 550);
   }
   function detect(){
     var mid = window.innerHeight * .5, best = 0, bestD = 1e9;
@@ -441,11 +450,11 @@
   }
   var ticking = false;
   function follow(){
-    /* в блоке с data-bot="center" робот держится у кнопок и едет вместе с ними */
+    /* в блоке с data-bot="ask" робот держится под кнопками и едет вместе с ними */
     var b = blocks[curIdx];
-    if (b && b.getAttribute('data-bot') === 'center' && !isMob() && !bot.classList.contains('docked') && !bot.classList.contains('fly-l') && !bot.classList.contains('fly-r')) place(curIdx, true);
+    if (b && b.getAttribute('data-bot') === 'ask' && !isMob() && !bot.classList.contains('docked') && !bot.classList.contains('fly-l') && !bot.classList.contains('fly-r')) place(curIdx, true);
   }
-  window.addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(function(){ ticking = false; detect(); follow(); }); } }, {passive: true});
+  window.addEventListener('scroll', function(){ if (pendingIdx >= 0) schedule(pendingIdx); if (!ticking){ ticking = true; requestAnimationFrame(function(){ ticking = false; detect(); if (pendingIdx < 0) follow(); }); } }, {passive: true});
   window.addEventListener('resize', function(){ place(Math.max(curIdx, 0), true); });
 
   /* Пока виден большой робот на главной, спутник «спрятан» в нём */

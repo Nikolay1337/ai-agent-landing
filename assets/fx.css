@@ -144,5 +144,6 @@
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
 
 /* Робот показывает рукой на кнопки */
-#bot.point .rb-arm-r{animation:rbPoint 1.1s ease-in-out infinite alternate}
-@keyframes rbPoint{from{transform:rotate(-78deg)}to{transform:rotate(-92deg)}}
+#bot.point-up .rb-arm-r{animation:rbPointUp 1.1s ease-in-out infinite alternate}
+@keyframes rbPointUp{from{transform:rotate(-150deg)}to{transform:rotate(-170deg)}}
+#bot.point-up .rb-bubble{bottom:auto;top:18%;right:calc(100% + 8px);left:auto;max-width:170px;border-radius:16px 16px 4px 16px}
