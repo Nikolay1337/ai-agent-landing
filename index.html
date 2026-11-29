@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Школа ИИ-зи — живой онлайн-курс в мини-группах по 4 человека</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <meta name="description" content="Живой онлайн-курс по работе с ИИ: документы, таблицы и презентации с ИИ, настройка ИИ-агента и MCP, индивидуальный проект. Мини-группы по 4 человека, занятия 3 раза в неделю в 19:00 по Москве.">
 <meta property="og:title" content="Школа ИИ-зи: от первого запроса до своего проекта">
 <meta property="og:description" content="Живые занятия в мини-группах по 4 человека. ИИ-агент и MCP, индивидуальный проект, бонусом — основы Microsoft Office.">
@@ -314,6 +318,15 @@
   html.intro main > :not(.hero),html.intro footer{opacity:0}
   html.intro body{overflow:hidden}
   .price small{white-space:nowrap}
+  /* Плашка «оплачивается отдельно» и подписи под курсами */
+  .note-box{display:flex;gap:14px;align-items:flex-start;margin-top:18px;padding:16px 20px;border-radius:var(--radius);border:1px solid rgba(233,196,106,.45);background:rgba(233,196,106,.08)}
+  .note-box svg{flex:none;width:22px;height:22px;color:#e9c46a;margin-top:2px}
+  .note-box p{margin:0;color:var(--text);font-size:15.5px;line-height:1.55}
+  .plans-foot{max-width:900px;margin-top:22px;display:grid;gap:12px}
+  .plans-foot .pay-note{margin:0;color:var(--muted);font-size:14.5px}
+  .help-note{margin:0;padding:14px 18px;border-radius:14px;border:1px solid rgba(94,224,168,.4);background:rgba(94,224,168,.07);color:var(--text);font-size:15.5px}
+  .help-note b{color:var(--accent2)}
+  @media (max-width:520px){ .note-box{padding:14px 16px;gap:12px} .note-box p,.help-note{font-size:15px} }
   /* Шапка: связь в Telegram рядом с кнопкой заказа */
   .hdr-act{display:flex;align-items:center;gap:10px}
   .tg-ic{width:46px;height:46px;flex:none;border-radius:12px;border:1px solid var(--line2);display:grid;place-items:center;color:var(--accent2);background:rgba(20,29,36,.6);transition:border-color .2s,background .2s,color .2s,transform .2s}
@@ -332,7 +345,7 @@
     html{scroll-behavior:auto}
   }
 </style>
-<link rel="stylesheet" href="assets/fx.css?v=1795993791">
+<link rel="stylesheet" href="assets/fx.css?v=1795995274">
 <script>
 /* Интро с большим роботом: один раз за сессию, ?intro — показать снова */
 (function(){try{var d=document.documentElement;if(/[?&]intro\b/.test(location.search))sessionStorage.removeItem('iizi-intro');
@@ -396,12 +409,12 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
         <div class="card reveal">
           <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M5.6 5.6l2.1 2.1"/><path d="M3 12h3"/><circle cx="12" cy="13" r="5"/><path d="M12 11v2l1.5 1.5"/></svg></div>
           <strong>Школьникам и студентам</strong>
-          <span>ИИ для учёбы, проектов и первого портфолио.</span>
+          <span>Быстрее разбираетесь в сложных темах, готовите доклады и презентации в разы скорее и собираете первый проект в портфолио. Навык, который уже ищут работодатели, — ещё до первой работы.</span>
         </div>
         <div class="card reveal">
           <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
           <strong>Специалисту в найме</strong>
-          <span>Аналитику, маркетологу, менеджеру: рутина за минуты, а у вас — время на то, за что ценят.</span>
+          <span>Аналитику, маркетологу, менеджеру: рутина за минуты, а у вас — время на то, за что ценят. Умение работать с ИИ-агентами делает вас дороже на рынке труда — это сильный аргумент на собеседовании и при пересмотре зарплаты.</span>
         </div>
         <div class="card reveal">
           <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-6h6v6"/></svg></div>
@@ -436,31 +449,33 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
           </button>
           <div class="mod-body" id="m2" role="region" aria-labelledby="h2b"><div><div class="mod-inner">
             <ul>
-              <li>Модель, агент, контекст и MCP — простыми словами</li>
-              <li>Настраиваем аккаунты и десктоп-приложение</li>
-              <li>Агент работает с файлами и задачами: правила безопасности</li>
+              <li>Как устроены модель, агент, контекст и MCP — простыми словами, без программирования</li>
+              <li>Вместе настраиваем аккаунты и рабочее окружение на ваших компьютерах</li>
+              <li>Учимся ставить агенту задачи и работать с файлами по правилам безопасности</li>
               <li>Делаем с ИИ в разы быстрее документы, таблицы и презентации</li>
-              <li>Подключаем сервисы через MCP, например GitHub</li>
+              <li>Подключаем агента к внешним сервисам: он сам находит, собирает и обновляет данные, а не только отвечает в чате</li>
+              <li>Живое общение: разбираю ваши задачи на созвоне, отвечаю на вопросы, вы обмениваетесь опытом с группой</li>
               <li>Защищаем идею своего проекта</li>
             </ul>
-            <div class="outcome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ваш ИИ-агент настроен и подключён к нужным сервисам</div>
+            <div class="outcome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ваш ИИ-агент настроен, подключён к нужным сервисам и уже делает реальную работу</div>
           </div></div></div>
         </li>
         <li class="mod">
           <button class="mod-head" type="button" aria-expanded="false" aria-controls="m3" id="h3b">
             <span class="mod-n">2</span>
-            <span class="mod-t"><b>Индивидуальный проект</b><span>Своя задача от идеи до демо</span></span>
+            <span class="mod-t"><b>Индивидуальный проект</b><span>Свой сайт и бот — от идеи до запуска</span></span>
             <span class="tag f">оба курса</span>
             <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="mod-body" id="m3" role="region" aria-labelledby="h3b"><div><div class="mod-inner">
             <ul>
-              <li>Выбираем задачу из вашей работы или жизни</li>
+              <li>Выбираем задачу из вашей работы, учёбы или жизни</li>
               <li>Раскладываем проект на шаги для агента</li>
-              <li>Делаем проект вместе с агентом, разбираем затыки</li>
-              <li>Демо-день: показываем результат группе</li>
+              <li>Собираем проект вместе с агентом: свой сайт и бот, которые работают сами, без вашего участия</li>
+              <li>Разбираем затыки на занятиях вместе с преподавателем и группой</li>
+              <li>Демо-день: показываете готовый результат группе</li>
             </ul>
-            <div class="outcome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Готовый проект, который можно показать</div>
+            <div class="outcome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Готовый автономный проект — свой сайт и бот, которые работают и после курса</div>
           </div></div></div>
         </li>
         <li class="mod">
@@ -494,8 +509,9 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
         <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3V9z"/></svg><b>Живые созвоны</b><span>Онлайн по видеосвязи. Каждый участник может показать свой экран.</span></li>
         <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M15 20a4.5 4.5 0 0 1 6-4.2"/></svg><b>Небольшая группа</b><span>Каждого услышат, ни один вопрос не потеряется.</span></li>
         <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><b>Чат группы</b><span>Общий чат: вопросы между занятиями, примеры, обмен опытом.</span></li>
-        <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4"/><path d="M8 20h8"/></svg><b>Всё включено</b><span>Сервисы для занятий уже входят в стоимость курса. Отдельно оплачивается только подписка на зарубежную ИИ-модель и то, что нужно для её работы.</span></li>
+        <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4"/><path d="M8 20h8"/></svg><b>Нужен только компьютер</b><span>Ноутбук или компьютер и стабильный интернет. Остальные сервисы для занятий уже входят в стоимость курса.</span></li>
       </ul>
+      <div class="note-box reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><p><b>Оплачивается отдельно:</b> подписка на зарубежную ИИ-модель и то, что нужно для её работы. В стоимость курса она не входит — перед стартом подскажем, какой вариант выбрать.</p></div>
     </div>
   </section>
 
@@ -511,7 +527,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
           <div class="price"><s>30 000 ₽</s>16 990 ₽<small>за курс · 6 занятий</small></div>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 1: свой ИИ-агент, MCP</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 2: индивидуальный проект</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 2: свой проект — сайт и бот</li>
             <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Бонус: основы Microsoft Office</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Группа до 4 человек, 3 занятия в неделю, 19:00 МСК</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Чат группы и разбор вашего проекта</li>
@@ -525,7 +541,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
           <div class="price"><s>35 000 ₽</s>19 990 ₽<small>за курс · 10 занятий</small></div>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 1: свой ИИ-агент, MCP</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 2: индивидуальный проект</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Модуль 2: свой проект — сайт и бот</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Бонус: основы Microsoft Office</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Группа до 4 человек, 3 занятия в неделю, 19:00 МСК</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Чат группы и разбор вашего проекта</li>
@@ -534,8 +550,10 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
           <a class="btn ghost" href="https://t.me/ngafitulin" target="_blank" rel="noopener" data-ask="full">Есть вопрос</a>
         </div>
       </div>
-      <p class="pay-note reveal">Оплата картой или СБП через Robokassa, чек приходит на почту. Оплачивая, вы принимаете <a href="oferta/">оферту</a>.</p>
-      <p class="pay-note reveal">Не знаете, какой курс выбрать? Свяжитесь с менеджером — нажмите «Есть вопрос».</p>
+      <div class="plans-foot reveal">
+        <p class="pay-note">Оплата картой или СБП через Robokassa, чек приходит на почту. Оплачивая, вы принимаете <a href="oferta/">оферту</a>.</p>
+        <p class="help-note">Не знаете, какой курс выбрать? Свяжитесь с менеджером — нажмите <b>«Есть вопрос»</b>.</p>
+      </div>
     </div>
   </section>
 
@@ -565,7 +583,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
     </div>
   </section>
 
-  <section id="faq">
+  <section id="faq" data-bot="right">
     <div class="wrap">
       <h2 class="reveal">Частые вопросы</h2>
       <div class="faq reveal">
@@ -575,17 +593,17 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
         <details><summary>Какой компьютер нужен?</summary><p>Ноутбук или компьютер на Windows или macOS, стабильный интернет, микрофон. Телефона для занятий будет мало: нужно работать с файлами и показывать экран.</p></details>
         <details><summary>Где проходят занятия?</summary><p>Онлайн-созвон по ссылке, ничего покупать не нужно. Каждый участник может показать свой экран, чтобы разобрать задачу.</p></details>
         <details><summary>Чем отличаются курсы?</summary><p>«ИИ Max» — модули про ИИ-агента и свой проект. «ИИ Max + Microsoft Office» — то же самое плюс бонусный модуль с основами Word, Excel и PowerPoint.</p></details>
-        <details><summary>Можно ли вернуть деньги?</summary><p>Да. До первого занятия — 100%. После начала — стоимость занятий, которые ещё не прошли: цена курса делится на число занятий. Например, «ИИ Max» — 6 занятий, если откажетесь после 2-го, вернётся стоимость 4 оставшихся. Достаточно написать мне в Telegram или на почту, деньги придут в течение 10 дней. Подробно — в <a href="oferta/">оферте</a>.</p></details>
+        <details><summary>Можно ли вернуть деньги?</summary><p>Да. До первого занятия — 100%. После начала — стоимость занятий, которые ещё не прошли: цена курса делится на число занятий. Например, «ИИ Max» — 6 занятий, если откажетесь после 2-го, вернётся стоимость 4 оставшихся. Достаточно отправить заявление на почту, указанную в оферте, — деньги придут в течение 10 дней. Подробно — в <a href="oferta/">оферте</a>.</p></details>
         <details><summary>Как проходит оплата?</summary><p>Оплата 100% перед стартом картой или СБП через Robokassa, чек приходит на почту. Условия возврата — в вопросе выше и в <a href="oferta/">оферте</a>.</p></details>
         <details><summary>Когда старт?</summary><p>Даты и свободные места — в разделе <a href="#streams">«Потоки»</a>. Если удобного нет, оставьте заявку — подберём.</p></details>
       </div>
     </div>
   </section>
 
-  <section id="ask" class="alt">
+  <section id="ask" class="alt" data-bot="center">
     <div class="wrap" style="text-align:center">
       <h2 class="reveal">Остались вопросы?</h2>
-      <p class="sub reveal" style="margin-left:auto;margin-right:auto">Напишите мне в Telegram — помогу выбрать курс и группу.</p>
+      <p class="sub reveal" style="margin-left:auto;margin-right:auto">Напишите — помогу выбрать курс и группу.</p>
       <div class="cta-row reveal" style="justify-content:center">
         <a class="btn ghost" href="https://t.me/ngafitulin?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A3%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%BA%D1%83%D1%80%D1%81%D1%83%20%D0%BF%D0%BE%20%D0%98%D0%98." target="_blank" rel="noopener" data-ask>Есть вопрос</a>
         <a class="btn" href="#plans">Оформить заказ <span class="arr" aria-hidden="true">→</span></a>
@@ -887,7 +905,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
 
 })();
 </script>
-<script src="assets/fx.js?v=1795993791" data-page="school"></script>
+<script src="assets/fx.js?v=1795995274" data-page="school"></script>
 <button type="button" class="to-top" id="to-top" aria-label="Наверх" title="Наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
 <script>
 (function(){

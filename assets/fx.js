@@ -207,7 +207,7 @@
   var SAY = {
     hub: ['Привет! Я ИИ-агент. Выберите, с чего начнём', 'Слева — агент для бизнеса, справа — курс. Нажмите на любой', 'Сначала работаю в бизнесе, потом этому учат на курсе'],
     business: ['Спросите меня про продажи — отвечу за секунды', 'Таблицы оставьте мне, я не устаю', 'Нажмите на вкладку — покажу свой отчёт', 'Подключаюсь только на чтение. Ничего не сломаю', '14 дней бесплатно. Давайте знакомиться!'],
-    school: ['Живой курс в мини-группе: с нуля до своего ИИ-проекта', 'С нуля — всем найдётся задача', 'Нажмите на модуль — там всё по шагам', 'Живые занятия: я рядом на каждом', 'Выберите курс — дальше всё просто', 'Смотрите, где ещё есть места', 'Учит практик, который работает со мной каждый день', 'Остались вопросы? Ответы здесь', 'Не нашли ответ? Напишите в Telegram']
+    school: ['Живой курс в мини-группе: с нуля до своего ИИ-проекта', 'С нуля — всем найдётся задача', 'Нажмите на модуль — там всё по шагам', 'Живые занятия: я рядом на каждом', 'Выберите курс — дальше всё просто', 'Смотрите, где ещё есть места', 'Учит практик, который работает со мной каждый день', 'Остались вопросы? Ответы здесь', 'Остались вопросы? Жмите «Есть вопрос» — отвечу 👉']
   }[PAGE] || [];
   var FUN = ['Бип-буп! Я на связи 24/7', 'Щекотно!', 'Соберу отчёт быстрее, чем вы допьёте кофе', 'Могу и презентацию, и парсинг', 'Я тут, если что'];
 
@@ -345,11 +345,20 @@
     var w = bot.offsetWidth, h = bot.offsetHeight || w * 1.3, x, y, left;
     if (isMob()){ x = window.innerWidth - w - 10; y = window.innerHeight - h - 76; left = false; } /* над кнопкой «Наверх» (48px + отступы) */
     else {
-      left = i % 2 === 1;
+      var spot = blocks[i] && blocks[i].getAttribute('data-bot'), row = spot === 'center' && blocks[i].querySelector('.cta-row');
+      left = spot === 'right' ? false : spot === 'left' ? true : i % 2 === 1;
       var m = Math.max(14, (window.innerWidth - 1160) / 2 - w - 14);
       x = left ? Math.max(m, window.innerWidth >= 1240 ? 58 : 14) : window.innerWidth - w - m;
       y = window.innerHeight * [.58, .42, .64, .5][i % 4] - h / 2;
+      if (row){
+        /* рядом с кнопками, слева от них: робот «показывает» на них рукой */
+        var btn = row.firstElementChild ? row.firstElementChild.getBoundingClientRect() : row.getBoundingClientRect();
+        x = Math.max(14, btn.left - w - 34);
+        y = Math.min(window.innerHeight - h - 14, Math.max(70, btn.top + btn.height / 2 - h * .45));
+        left = true;
+      }
     }
+    bot.classList.toggle('point', !!(spot === 'center' && !isMob()));
     var dx = x - curX;
     bot.classList.toggle('left', left);
     if (!instant && !reduce && Math.abs(dx) > 40){
@@ -427,7 +436,12 @@
     setActive(best);
   }
   var ticking = false;
-  window.addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(function(){ ticking = false; detect(); }); } }, {passive: true});
+  function follow(){
+    /* в блоке с data-bot="center" робот держится у кнопок и едет вместе с ними */
+    var b = blocks[curIdx];
+    if (b && b.getAttribute('data-bot') === 'center' && !isMob() && !bot.classList.contains('docked') && !bot.classList.contains('fly-l') && !bot.classList.contains('fly-r')) place(curIdx, true);
+  }
+  window.addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(function(){ ticking = false; detect(); follow(); }); } }, {passive: true});
   window.addEventListener('resize', function(){ place(Math.max(curIdx, 0), true); });
 
   /* Пока виден большой робот на главной, спутник «спрятан» в нём */

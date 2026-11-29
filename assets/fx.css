@@ -142,3 +142,7 @@
   #intro .rb-bubble.show{transform:translateX(-50%)}
 }
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
+
+/* Робот показывает рукой на кнопки */
+#bot.point .rb-arm-r{animation:rbPoint 1.1s ease-in-out infinite alternate}
+@keyframes rbPoint{from{transform:rotate(-78deg)}to{transform:rotate(-92deg)}}
