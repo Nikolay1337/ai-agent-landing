@@ -209,6 +209,26 @@
     business: ['Спросите меня про продажи — отвечу за секунды', 'Таблицы оставьте мне, я не устаю', 'Нажмите на вкладку — покажу свой отчёт', 'Подключаюсь только на чтение. Ничего не сломаю', '14 дней бесплатно. Давайте знакомиться!'],
     school: ['Живой курс в мини-группе: с нуля до своего ИИ-проекта', 'С нуля — всем найдётся задача', 'Нажмите на модуль — там всё по шагам', 'Живые занятия: я рядом на каждом', 'Выберите курс — дальше всё просто', 'Смотрите, где ещё есть места', 'Учит практик, который работает со мной каждый день', 'Не нашли ответ? Жмите кнопку 👆']
   }[PAGE] || [];
+  /* Что робот говорит по нажатию: 3 формулировки про блок, у которого он сейчас находится */
+  var TIPS = {
+    school: [
+      ['Живой курс в мини-группе: с нуля до своего ИИ-агента', 'Без программирования — начнём с самых простых задач', 'Рядом пример: так я собираю презентацию по файлу'],
+      ['Курс для школьников, специалистов и предпринимателей', 'Опыт с нейросетями не нужен — начинаем с нуля', 'Найдите себя в одной из трёх карточек'],
+      ['Три модуля: агент, свой проект и бонус — Office', 'Нажмите на модуль — внутри всё по шагам', 'После модуля 2 у вас будет свой сайт и бот'],
+      ['Живые созвоны, а не записи', 'В группе до 4 человек — каждого услышат', 'Нужны только компьютер и интернет'],
+      ['Два курса: «ИИ Max» и «ИИ Max + Microsoft Office»', 'Можно оплатить частями или в рассрочку', 'Не знаете, что выбрать? Нажмите «Есть вопрос»'],
+      ['Выберите группу с удобным расписанием', 'В каждой группе всего 4 места', 'Занятия три раза в неделю в 19:00 МСК'],
+      ['Курс ведёт Николай — практик из бигтеха', 'Показывает то, что сам каждый день делает с ИИ', 'Работаю с ним каждый день — проверено'],
+      ['Здесь ответы на частые вопросы', 'Нажмите на вопрос — откроется ответ', 'Не нашли ответ? Напишите — кнопки рядом']
+    ]
+  }[PAGE] || [];
+  var tipN = {};
+  function tipFor(i){
+    var t = TIPS[i];
+    if (!t || !t.length) return SAY[i] || FUN[Math.floor(Math.random() * FUN.length)];
+    var k = tipN[i] || 0; tipN[i] = (k + 1) % t.length;
+    return t[k];
+  }
   var FUN = ['Бип-буп! Я на связи 24/7', 'Щекотно!', 'Соберу отчёт быстрее, чем вы допьёте кофе', 'Могу и презентацию, и парсинг', 'Я тут, если что'];
 
   /* ---------- Сборка слоёв ---------- */
@@ -268,7 +288,7 @@
   /* ---------- Робот-спутник ---------- */
   var bot = document.createElement('div');
   bot.id = 'bot';
-  bot.innerHTML = '<div class="rb-tilt"><div class="rb-bubble" role="status" aria-live="polite"></div><button class="rb-btn" type="button" aria-label="Робот-помощник: нажмите, чтобы он что-нибудь сказал">' + robotSVG() + '</button></div>';
+  bot.innerHTML = '<div class="rb-tilt"><div class="rb-bubble" role="status" aria-live="polite"></div><button class="rb-btn" type="button" aria-label="Робот-помощник: нажмите, чтобы он подсказал про этот блок">' + robotSVG() + '</button></div>';
   document.body.appendChild(bot);
   var bubble = bot.querySelector('.rb-bubble');
 
@@ -323,8 +343,6 @@
         bot.classList.remove('docked');
         intro.parentNode && intro.parentNode.removeChild(intro);
         wave(bot);
-        var i = Math.max(curIdx, 0); said[i] = 1;
-        setTimeout(function(){ say(SAY[i]); }, 300);
       }, 1150);
     };
     intro.addEventListener('click', finishIntro);
@@ -345,24 +363,16 @@
     var w = bot.offsetWidth, h = bot.offsetHeight || w * 1.3, x, y, left;
     if (isMob()){ x = window.innerWidth - w - 10; y = window.innerHeight - h - 76; left = false; } /* над кнопкой «Наверх» (48px + отступы) */
     else {
-      var spot = blocks[i] && blocks[i].getAttribute('data-bot'), row = spot === 'ask' && blocks[i].querySelector('.ask-btns'), slot = row && blocks[i].querySelector('.bot-spot');
-      left = spot === 'right' ? false : spot === 'left' ? true : i % 2 === 1;
+      /* робот всегда справа: между блоками ездит только вверх-вниз по правому краю */
+      left = false;
       var m = Math.max(14, (window.innerWidth - 1160) / 2 - w - 14);
-      x = left ? Math.max(m, window.innerWidth >= 1240 ? 58 : 14) : window.innerWidth - w - m;
-      y = window.innerHeight * [.58, .42, .64, .5][i % 4] - h / 2;
+      x = window.innerWidth - w - m;
+      y = window.innerHeight * [.52, .44, .58][i % 3] - h / 2;
       if ((window.innerWidth - 1160) / 2 < w + 20){
-        /* по бокам от контента нет места — робот ждёт в правом нижнем углу, над кнопкой «Наверх» */
-        left = false; x = window.innerWidth - w - 14; y = window.innerHeight - h - 84;
-      }
-      if (row && slot && slot.offsetHeight){
-        /* под кнопками «Оформить заказ» / «Задать вопрос»: робот показывает рукой вверх */
-        var br = row.getBoundingClientRect(), sr = slot.getBoundingClientRect();
-        x = br.left + br.width / 2 - w / 2;
-        y = Math.min(window.innerHeight - h - 64, Math.max(70, sr.top + 4)); /* место под облачко снизу */
-        left = false;
+        /* по бокам от контента нет места — робот ждёт справа внизу, над кнопкой «Наверх» */
+        x = window.innerWidth - w - 14; y = window.innerHeight - h - 84;
       }
     }
-    bot.classList.toggle('point-up', !!(row && !isMob()));
     var dx = x - curX;
     bot.classList.toggle('left', left);
     if (!instant && !reduce && Math.abs(dx) > 40){
@@ -378,7 +388,7 @@
 
   bot.querySelector('.rb-btn').addEventListener('click', function(){
     wave(bot);
-    say(FUN[Math.floor(Math.random() * FUN.length)], 3200);
+    say(tipFor(Math.max(curIdx, 0)), 4200);
   });
   bot.addEventListener('pointerenter', function(){ bot.classList.add('happy'); });
   bot.addEventListener('pointerleave', function(){ bot.classList.remove('happy'); });
@@ -434,8 +444,7 @@
       var k = pendingIdx; pendingIdx = -1; placeT = null;
       if (k !== curIdx || bot.classList.contains('docked')) return;
       place(k);
-      if (!said[k] && !(isMob() && Object.keys(said).length)){ said[k] = 1; setTimeout(function(){ say(SAY[k]); }, reduce ? 0 : 700); }
-      else said[k] = 1;
+      bubble.classList.remove('show');
     }, reduce ? 0 : 550);
   }
   function detect(){
@@ -449,12 +458,7 @@
     setActive(best);
   }
   var ticking = false;
-  function follow(){
-    /* в блоке с data-bot="ask" робот держится под кнопками и едет вместе с ними */
-    var b = blocks[curIdx];
-    if (b && b.getAttribute('data-bot') === 'ask' && !isMob() && !bot.classList.contains('docked') && !bot.classList.contains('fly-l') && !bot.classList.contains('fly-r')) place(curIdx, true);
-  }
-  window.addEventListener('scroll', function(){ if (pendingIdx >= 0) schedule(pendingIdx); if (!ticking){ ticking = true; requestAnimationFrame(function(){ ticking = false; detect(); if (pendingIdx < 0) follow(); }); } }, {passive: true});
+  window.addEventListener('scroll', function(){ if (pendingIdx >= 0) schedule(pendingIdx); if (!ticking){ ticking = true; requestAnimationFrame(function(){ ticking = false; detect(); }); } }, {passive: true});
   window.addEventListener('resize', function(){ place(Math.max(curIdx, 0), true); });
 
   /* Пока виден большой робот на главной, спутник «спрятан» в нём */
@@ -469,7 +473,7 @@
       jumpTo(r.left + r.width / 2 - bot.offsetWidth / 2, Math.max(r.top, -bot.offsetHeight));
       bot.classList.remove('docked');
       var i = Math.max(curIdx, 0);
-      requestAnimationFrame(function(){ place(i); if (!said[i]){ said[i] = 1; say(SAY[i]); } else say('Я с вами, листайте дальше', 2600); });
+      requestAnimationFrame(function(){ place(i); });
     }, {threshold: 0}).observe(heroBot);
   } else if (!introOn) {
     jumpTo(window.innerWidth + 60, window.innerHeight * .6);

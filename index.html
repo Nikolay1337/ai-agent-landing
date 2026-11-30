@@ -343,11 +343,13 @@
   .ask-col p{margin:0 0 20px;color:var(--muted)}
   .ask-btns{display:grid;gap:12px}
   .ask-btns .btn{width:100%}
-  .bot-spot{height:170px}
+  .ask-btns .btn{min-height:52px;font-size:16.5px}
+  .ask-btns .btn:not(.ghost){box-shadow:0 10px 30px -10px var(--glow)}
+  .btn.ghost.ask-q{background:var(--card2);border-color:rgba(94,224,168,.6);color:var(--accent2)}
+  .btn.ghost.ask-q:hover{background:#21313b;border-color:var(--accent)}
   @media (max-width:880px){
     .faq-grid{grid-template-columns:1fr;grid-template-areas:"title" "list" "ask";row-gap:0}
     .ask-col{margin-top:44px;max-width:420px;justify-self:center;width:100%}
-    .bot-spot{display:none}
   }
   /* Шапка: связь в Telegram рядом с кнопкой заказа */
   .hdr-act{display:flex;align-items:center;gap:10px}
@@ -623,10 +625,9 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
         <h3 id="ask-title">Остались вопросы?</h3>
         <p>Напишите — помогу выбрать курс и группу.</p>
         <div class="ask-btns">
-          <a class="btn ghost cta-glow" href="#plans">Оформить заказ</a>
-          <a class="btn ghost" href="https://t.me/ngafitulin?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A3%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%BA%D1%83%D1%80%D1%81%D1%83%20%D0%BF%D0%BE%20%D0%98%D0%98." target="_blank" rel="noopener">Задать вопрос</a>
+          <a class="btn" href="#plans">Оформить заказ <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn ghost ask-q" href="https://t.me/ngafitulin?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A3%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%BA%D1%83%D1%80%D1%81%D1%83%20%D0%BF%D0%BE%20%D0%98%D0%98." target="_blank" rel="noopener">Задать вопрос</a>
         </div>
-        <div class="bot-spot" aria-hidden="true"></div>
       </aside>
     </div>
   </section>
