@@ -146,4 +146,5 @@
 /* Робот показывает рукой на кнопки */
 #bot.point-up .rb-arm-r{animation:rbPointUp 1.1s ease-in-out infinite alternate}
 @keyframes rbPointUp{from{transform:rotate(-150deg)}to{transform:rotate(-170deg)}}
-#bot.point-up .rb-bubble{bottom:auto;top:18%;right:calc(100% + 8px);left:auto;max-width:170px;border-radius:16px 16px 4px 16px}
+#bot.point-up .rb-bubble{bottom:auto;top:calc(100% + 4px);right:auto;left:50%;max-width:210px;border-radius:16px;text-align:center;transform:translateX(-50%) scale(.92);transform-origin:center top}
+#bot.point-up .rb-bubble.show{transform:translateX(-50%)}

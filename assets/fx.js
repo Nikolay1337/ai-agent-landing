@@ -358,7 +358,7 @@
         /* под кнопками «Оформить заказ» / «Задать вопрос»: робот показывает рукой вверх */
         var br = row.getBoundingClientRect(), sr = slot.getBoundingClientRect();
         x = br.left + br.width / 2 - w / 2;
-        y = Math.min(window.innerHeight - h - 14, Math.max(70, sr.top + 6));
+        y = Math.min(window.innerHeight - h - 64, Math.max(70, sr.top + 4)); /* место под облачко снизу */
         left = false;
       }
     }
