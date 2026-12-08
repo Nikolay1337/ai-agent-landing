@@ -694,7 +694,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getI
     list.innerHTML = STREAMS.map(function(st){
       var left = Math.max(0, st.capacity - st.booked), pct = Math.round(st.booked / st.capacity * 100);
       var when = fmtDate(st.start) ? 'Старт ' + fmtDate(st.start) : 'Дата старта уточняется';
-      var agent = fmtDate(st.office_start) ? '<p class="meta">Бонус Microsoft Office: с ' + esc(fmtDate(st.office_start)) + '</p>' : '';
+      var agent = fmtDate(st.agent_start) ? '<p class="meta">«ИИ Max»: с ' + esc(fmtDate(st.agent_start)) + '</p>' : '';
       return '<div class="stream' + (left ? '' : ' full') + '">' +
         '<h3>' + esc(st.title) + '</h3>' +
         '<div class="when">' + esc(when) + '</div>' +

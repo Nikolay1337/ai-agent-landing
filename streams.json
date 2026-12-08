@@ -1,8 +1,8 @@
 {
-  "_comment": "Потоки на сайте. booked — сколько мест уже занято (оплатили). start — старт обоих курсов; office_start — первое занятие модуля Office (занятия 7–10, только «ИИ Max + Microsoft Office»). Даты в формате ГГГГ-ММ-ДД или null, если ещё не известны. tariffs: full = «ИИ Max + Microsoft Office», agent = «ИИ Max».",
+  "_comment": "Потоки на сайте. booked — сколько мест уже занято (оплатили). start — первое занятие курса «ИИ Max + Microsoft Office» (начинается с Office); agent_start — старт ИИ-части, он же старт «ИИ Max». Даты в формате ГГГГ-ММ-ДД или null, если ещё не известны. tariffs: full = «ИИ Max + Microsoft Office», agent = «ИИ Max».",
   "streams": [
-    { "id": "pilot-1", "title": "Пилотная группа 1", "start": null, "office_start": null, "days": "Пн, Ср, Пт", "time": "19:00 МСК", "tariffs": ["full", "agent"], "capacity": 4, "booked": 0 },
-    { "id": "pilot-2", "title": "Пилотная группа 2", "start": null, "office_start": null, "days": "Пн, Ср, Пт", "time": "19:00 МСК", "tariffs": ["full", "agent"], "capacity": 4, "booked": 0 },
-    { "id": "pilot-3", "title": "Пилотная группа 3", "start": null, "office_start": null, "days": "Вт, Чт, Сб", "time": "19:00 МСК", "tariffs": ["full", "agent"], "capacity": 4, "booked": 0 }
+    { "id": "pilot-1", "title": "Пилотная группа 1", "start": null, "agent_start": null, "days": "Пн, Ср, Пт", "time": "19:00 МСК", "tariffs": ["full", "agent"], "capacity": 4, "booked": 0 },
+    { "id": "pilot-2", "title": "Пилотная группа 2", "start": null, "agent_start": null, "days": "Пн, Ср, Пт", "time": "19:00 МСК", "tariffs": ["full", "agent"], "capacity": 4, "booked": 0 },
+    { "id": "pilot-3", "title": "Пилотная группа 3", "start": null, "agent_start": null, "days": "Вт, Чт, Сб", "time": "19:00 МСК", "tariffs": ["full", "agent"], "capacity": 4, "booked": 0 }
   ]
 }
